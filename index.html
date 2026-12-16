@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check căn The Wisteria</title>
+<meta name="claude:search" content="Ứng dụng tra cứu căn hộ chuyển nhượng tại The Wisteria (Hinode Royal Park) của GiápHomes: mặt bằng tầng điển hình ba toà W1, W2, W3 theo tỷ lệ diện tích, mỗi trục ghi diện tích, số căn đang rao và giá thấp nhất; rê chuột hoặc chạm để xem nhanh, bấm để xem danh sách giá từ thấp đến cao kèm đơn giá/m². Bộ lọc toà, loại căn, giá, nội thất, hướng ban công, sổ thế chấp, mã căn; nút xem các căn khớp lọc ở mọi trục; chọn trường thông tin hiển thị chung hoặc riêng từng trục; nguồn hàng khoá bằng mật khẩu; sửa dữ liệu cần mật khẩu riêng; biểu đồ biến động giá theo ngày; giao diện ngang 16:9 và dọc 9:16. Giống một bảng hàng bất động sản có sơ đồ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f7,#0f141c);--card:light-dark(#fff,#18202e);--ink:light-dark(#18202e,#eef1f6);--mut:light-dark(#5b6576,#a3acbb);
+--line:light-dark(#dfe3ea,#2b3545);--navy:#18202e;--gold:#c49a4a;--goldd:light-dark(#8f6e30,#e0bd77);--red:#d0342c;
+--t2pn:#86cfd0;--t2pn1:#f3d56c;--t3pn:#f4ae90;--t4pn:#f1aad3;--tdk:#bba6e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--navy);color:#f2f4f7}
+.hd{max-width:1240px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hd img{height:54px;width:auto}
+.hd h1{font-size:clamp(22px,3.4vw,34px);line-height:1.05;margin:0;font-weight:800;flex:1 1 260px}
+.hd h1 small{display:block;font-size:14px;font-weight:500;color:#c9cfda;margin-top:4px}
+.tel{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:#f2f4f7}
+.tel b{font-size:22px;color:var(--gold);letter-spacing:.5px}
+.tel span{font-size:13px;color:#c9cfda}
+main{max-width:1240px;margin:auto;padding:16px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>label:first-child,.lb{font-size:13px;color:var(--mut);font-weight:600;margin-right:2px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;min-height:38px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--gold);color:#18202e;border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--gold);color:#18202e;border-color:var(--gold)}}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #0002}
+input[type=text],input[type=number],input[type=url],input[type=password],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:16px;min-height:40px}
+input[type=number]{width:80px}
+.search{width:150px}
+.mode{width:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sw{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;min-height:40px;font-weight:700;font-size:14px}
+.sw i{width:44px;height:26px;border-radius:13px;background:#9aa3b2;position:relative;flex:none;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true] i{background:var(--gold)}
+.sw[aria-checked=true] i::after{left:21px}
+.scope{font-size:13px;color:var(--mut)}
+.row2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
+svg#map{width:100%;height:auto;display:block}
+.u{cursor:pointer}
+.u .sh{stroke:#18202e55;stroke-width:1}
+.u.has .sh{stroke:#18202e;stroke-width:1.6}
+.u.sel .sh{stroke:var(--red);stroke-width:4}
+.u.off{opacity:.28}
+.u:hover .sh{filter:brightness(1.07);stroke-width:2.4}
+.mt{font-size:11px;fill:var(--mut);font-weight:700;letter-spacing:.5px}
+.hint{font-size:13px;color:var(--mut);margin:6px 8px 2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+@media(max-width:900px){.panel{position:static;max-height:none}}
+.ph{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:24px;line-height:1.1;flex:1}
+.ph p{margin:4px 0 0;color:var(--mut);font-size:14px;width:100%}
+.list{overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.it .ma{font-weight:800;font-size:16px}
+.it .gia{font-weight:800;font-size:17px;color:var(--goldd);text-align:right}
+.it .gia small,.tip .l small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.it .ds{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.it .ds b{color:var(--ink);font-weight:600}
+.tc{color:var(--red);font-weight:700}
+.src{color:var(--goldd);font-weight:600}
+.it a{color:var(--goldd);font-weight:600}
+.it .ed{grid-column:1/-1;justify-self:start;margin-top:4px}
+.it.sold{opacity:.5}
+.empty{color:var(--mut);padding:20px 4px;text-align:center}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#18202e}
+.btn.del{color:var(--red)}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 28px #0003;border-radius:10px;padding:10px 12px;max-width:340px;max-height:calc(100vh - 16px);overflow:hidden;font-size:13px;display:none}
+.tip h3{margin:0 0 4px;font-size:15px}
+.tip .l{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
+.tip .l b{white-space:nowrap}
+.tip .s{color:var(--mut)}
+details.fields{margin-top:10px}
+details.fields summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);min-height:32px}
+.fl{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 0}
+.fl label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px}
+.fl input{width:18px;height:18px}
+.fbar{padding:4px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.fbar .fl{padding:2px 0 0}
+.lk{border:1px dashed var(--gold);background:transparent;border-radius:999px;padding:4px 12px;min-height:34px;font-size:14px;font-weight:600;color:var(--goldd)}
+footer{max-width:1240px;margin:0 auto;padding:4px 16px 28px;color:var(--mut);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.status{font-size:13px;color:var(--mut)}
+.ov{position:fixed;inset:0;background:#0008;z-index:30;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.ov.on{display:flex}
+.dlg{background:var(--card);border-radius:14px;max-width:720px;width:100%;padding:18px}
+.dlg.sm{max-width:420px}
+.dlg h2{margin:0 0 10px;font-size:22px}
+.dlg p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fm label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.fm .w{grid-column:1/-1}
+.fm input,.fm textarea{width:100%}
+@media(max-width:560px){.fm{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
+.msg{font-size:14px;margin-top:8px;min-height:20px}
+.prev{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.prev table{border-collapse:collapse;width:100%;font-size:13px}
+.prev td,.prev th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.dn{color:#1e8a4c;font-weight:700}.up{color:var(--red);font-weight:700}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.rh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.rh h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1;flex:1 1 280px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.kp{border:1px solid var(--line);border-radius:10px;padding:8px 12px;border-left:5px solid var(--c)}
+.kp small{display:block;color:var(--mut);font-size:13px}
+.kp b{font-size:24px;line-height:1.2}
+.kp>span{display:block;font-size:13px}
+svg#chart{width:100%;height:300px;display:block}
+.scroll{overflow-x:auto}
+#rT{border-collapse:collapse;width:100%;font-size:14px}
+#rT th,#rT td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#rT th:first-child,#rT td:first-child{text-align:left}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:16px}
+.guide h2{margin:0 0 6px;font-size:22px}
+.guide ul{margin:0;padding-left:20px;max-width:900px}
+.guide li{margin:4px 0}
+.lay{display:flex;gap:6px}
+.lay .chip{color:#f2f4f7;border-color:#ffffff40}
+.lay .chip[aria-pressed=true]{background:var(--gold)!important;color:#18202e!important;border-color:var(--gold)!important}
+.fbar{padding:8px 8px 4px;border-top:1px solid var(--line);margin-top:6px}
+.fbar .mode{border:0;padding:0 0 4px}
+body.ngang .row2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+body.ngang .panel{position:sticky;max-height:calc(100vh - 24px)}
+body.doc main,body.doc .hd,body.doc footer{max-width:560px}
+body.doc .row2{grid-template-columns:minmax(0,1fr)}
+body.doc .panel{position:static;max-height:none}
+body.doc .hd h1{font-size:24px}
+/* bộ lọc đầu trang: mỗi trường một ô nổi bật */
+.filters>.grp{background:#c49a4a14;border:1px solid #c49a4a55;border-left:4px solid var(--gold);border-radius:8px;padding:6px 10px}
+.filters>.grp>label:first-child{color:var(--gold);font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.filters>.grp:has(#fTc)>label:first-child{text-transform:none;font-size:14px}
+body.ngang .filters{flex-direction:column;align-items:stretch;gap:8px}
+body.ngang .filters>.grp{width:100%;box-sizing:border-box}
+body.ngang .filters>.grp>label:first-child{min-width:100px}
+body.ngang .filters #fQ{flex:1;min-width:0;max-width:360px}
+.filters .note{width:100%;margin:0;font-size:12.5px;font-weight:700;color:var(--gold)}
+/* bộ lọc gọn hơn */
+.filters{padding:8px 10px;gap:6px 10px}
+.filters>.grp{padding:3px 8px;gap:4px;border-left-width:3px}
+.filters>.grp>label:first-child{font-size:12px}
+.filters>.grp:has(#fTc)>label:first-child{font-size:12.5px}
+.filters .chip{padding:3px 9px;min-height:28px;font-size:12.5px;gap:4px}
+.filters input[type=text],.filters input[type=number],.filters select{padding:3px 8px;min-height:28px;font-size:13px;border-radius:6px}
+.filters input[type=number]{width:64px}
+.filters .btn{padding:3px 10px;min-height:28px;font-size:12.5px}
+body.ngang .filters{gap:5px}
+body.ngang .filters>.grp>label:first-child{min-width:84px}
+.row2.nosel{grid-template-columns:minmax(0,1fr)!important}
+.row2.nosel .mapbox{max-width:1100px;width:100%;margin:0 auto}
+.panel[hidden]{display:none!important}
+/* nhóm 1: điện thoại, tìm mã, trục rẻ nhất */
+.tip.sheet{position:fixed;left:0!important;right:0;top:auto!important;bottom:0;max-width:none;max-height:62vh;overflow:auto;border-radius:14px 14px 0 0;pointer-events:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));font-size:14px}
+.tip .sb{display:flex;gap:8px;margin-top:10px}
+.tip .sb .btn{flex:1}
+.it.hit{border-color:var(--gold);box-shadow:0 0 0 3px #c49a4a55}
+@keyframes nhay{0%,100%{opacity:1}50%{opacity:.45}}
+.u.blink .sh{stroke:var(--gold);stroke-width:4;animation:nhay 1s ease-in-out 4}
+#bFind[aria-pressed=true]{background:transparent;color:var(--gold)}
+/* điện thoại/máy cảm ứng: ô nhập 16px để iPhone không tự phóng to khi chạm */
+@media (pointer:coarse){.filters input[type=text],.filters input[type=number],.filters select,input,select,textarea{font-size:16px!important}.filters input[type=text],.filters input[type=number],.filters select{min-height:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>
+/* Bản GitHub chỉ để xem: dữ liệu gắn sẵn, không sửa được, không có nguồn */
+(function(){
+const DATA={"can": [{"ma": "W1-0610", "toa": "W1", "tang": "06", "truc": "10", "gia": 7.3, "dt": 108.7, "loai": "3 ngủ 3 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c00"}, {"ma": "W1-0805", "toa": "W1", "tang": "08", "truc": "05", "gia": 7.6, "dt": 108.7, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c01"}, {"ma": "W1-0910", "toa": "W1", "tang": "09", "truc": "10", "gia": 7, "dt": 108.7, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c02"}, {"ma": "W1-1101", "toa": "W1", "tang": "11", "truc": "01", "gia": 4.8, "dt": 83.3, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản, đang cho thuê", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c03"}, {"ma": "W1-1106", "toa": "W1", "tang": "11", "truc": "06", "gia": 5.3, "dt": 82.9, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Full đồ liền tường, không có đồ điện tử", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c04"}, {"ma": "W1-12A07", "toa": "W1", "tang": "12A", "truc": "07", "gia": 5, "dt": 82.8, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c05"}, {"ma": "W1-1407", "toa": "W1", "tang": "14", "truc": "07", "gia": 4.9, "dt": 82.8, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c06"}, {"ma": "W1-1607", "toa": "W1", "tang": "16", "truc": "07", "gia": 5.5, "dt": 82.8, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Full nội thất đồ đẹp tinh tươm", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c07"}, {"ma": "W1-1808", "toa": "W1", "tang": "18", "truc": "08", "gia": 5.3, "dt": 82.9, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c08"}, {"ma": "W1-2112B", "toa": "W1", "tang": "21", "truc": "12B", "gia": 7.2, "dt": 110, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c09"}, {"ma": "W1-2212B", "toa": "W1", "tang": "22", "truc": "12B", "gia": 6.7, "dt": 110, "loai": "3 ngủ 3 vệ sinh", "noithat": "Có nội thất", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c10"}, {"ma": "W1-812A", "toa": "W1", "tang": "8", "truc": "12A", "gia": 5.6, "dt": 82.5, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c11"}, {"ma": "W2-1001", "toa": "W2", "tang": "10", "truc": "01", "gia": 8.65, "dt": 136.1, "loai": "dual key", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c12"}, {"ma": "W2-1103A", "toa": "W2", "tang": "11", "truc": "03A", "gia": 6.7, "dt": 114.2, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c13"}, {"ma": "W2-1205", "toa": "W2", "tang": "12", "truc": "05", "gia": 8.5, "dt": 142.2, "loai": "dual key", "noithat": "Full nội thất đẹp", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c14"}, {"ma": "W2-1411", "toa": "W2", "tang": "14", "truc": "11", "gia": 8.3, "dt": 142.2, "loai": "dual key", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c15"}, {"ma": "W2-1510", "toa": "W2", "tang": "15", "truc": "10", "gia": 5.1, "dt": 73.1, "loai": "2 ngủ 2 vệ sinh", "noithat": "Full đồ", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c16"}, {"ma": "W2-1512A", "toa": "W2", "tang": "15", "truc": "12A", "gia": 5.9, "dt": 72.8, "loai": "2 ngủ 2 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c17"}, {"ma": "W2-1812B", "toa": "W2", "tang": "18", "truc": "12B", "gia": 5.6, "dt": 100.1, "loai": "3 ngủ 2 vệ sinh", "noithat": "Full nội thất", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c18"}, {"ma": "W2-1911", "toa": "W2", "tang": "19", "truc": "11", "gia": 7.8, "dt": 142.2, "loai": "dual key", "noithat": "Có khách là deal đk, full đồ", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c19"}, {"ma": "W2-1912B", "toa": "W2", "tang": "19", "truc": "12B", "gia": 6.6, "dt": 100.1, "loai": "3 ngủ 2 vệ sinh", "noithat": "Đủ đồ, chủ đang cho thuê", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c20"}, {"ma": "W2-2111", "toa": "W2", "tang": "21", "truc": "11", "gia": 8.5, "dt": 142.2, "loai": "dual key", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c21"}, {"ma": "W2-701", "toa": "W2", "tang": "7", "truc": "01", "gia": 8.3, "dt": 136.1, "loai": "dual key", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c22"}, {"ma": "W2-702", "toa": "W2", "tang": "7", "truc": "02", "gia": 7.2, "dt": 138.1, "loai": "3 ngủ 3 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c23"}, {"ma": "W2-703", "toa": "W2", "tang": "7", "truc": "03", "gia": 6.1, "dt": 99.5, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c24"}, {"ma": "W3-1203A", "toa": "W3", "tang": "12", "truc": "03A", "gia": 7.3, "giaCu": 8.3, "ngayDoi": "2026-12-16", "dt": 142.2, "loai": "dual key", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c25"}, {"ma": "W3-1207", "toa": "W3", "tang": "12", "truc": "07", "gia": 7.6, "dt": 138.6, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c26"}, {"ma": "W3-1403", "toa": "W3", "tang": "14", "truc": "03", "gia": 6.5, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c27"}, {"ma": "W3-1603", "toa": "W3", "tang": "16", "truc": "03", "gia": 6.3, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c28"}, {"ma": "W3-1607", "toa": "W3", "tang": "16", "truc": "07", "gia": 7.6, "dt": 138.6, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c29"}, {"ma": "W3-1702", "toa": "W3", "tang": "17", "truc": "02", "gia": 7.3, "dt": 138.1, "loai": "3 ngủ 3 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c30"}, {"ma": "W3-1810", "toa": "W3", "tang": "18", "truc": "10", "gia": 5.4, "dt": 72.8, "loai": "2 ngủ 2 vệ sinh", "noithat": "Full đồ, đang cho thuê", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c31"}, {"ma": "W3-2003", "toa": "W3", "tang": "20", "truc": "03", "gia": 6.4, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c32"}, {"ma": "W3-706", "toa": "W3", "tang": "7", "truc": "06", "gia": 5.9, "dt": 99.5, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c33"}, {"ma": "W3-809", "toa": "W3", "tang": "8", "truc": "09", "gia": 5.95, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nội thất cơ bản, điều hoà, vs rèm", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c34"}, {"ma": "W3-912", "toa": "W3", "tang": "9", "truc": "12", "gia": 8.3, "dt": 142.2, "loai": "dual key", "noithat": "Full nội thất đẹp", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c35"}], "ngay": [{"ngay": "2026-12-16", "rows": [{"dt": 142.2, "gia": 7.8, "ma": "W2-1911", "t": "dk"}, {"dt": 136.1, "gia": 8.3, "ma": "W2-701", "t": "dk"}, {"dt": 142.2, "gia": 7.3, "ma": "W3-1203A", "t": "dk"}, {"dt": 142.2, "gia": 8.3, "ma": "W3-912", "t": "dk"}, {"dt": 142.2, "gia": 8.3, "ma": "W2-1411", "t": "dk"}, {"dt": 142.2, "gia": 8.5, "ma": "W2-1205", "t": "dk"}, {"dt": 142.2, "gia": 8.5, "ma": "W2-2111", "t": "dk"}, {"dt": 136.1, "gia": 8.65, "ma": "W2-1001", "t": "dk"}, {"dt": 110, "gia": 6.7, "ma": "W1-2212B", "t": "3pn"}, {"dt": 108.7, "gia": 7, "ma": "W1-0910", "t": "3pn"}, {"dt": 138.1, "gia": 7.2, "ma": "W2-702", "t": "3pn"}, {"dt": 110, "gia": 7.2, "ma": "W1-2112B", "t": "3pn"}, {"dt": 108.7, "gia": 7.3, "ma": "W1-0610", "t": "3pn"}, {"dt": 138.1, "gia": 7.3, "ma": "W3-1702", "t": "3pn"}, {"dt": 108.7, "gia": 7.6, "ma": "W1-0805", "t": "3pn"}, {"dt": 138.6, "gia": 7.6, "ma": "W3-1207", "t": "3pn"}, {"dt": 138.6, "gia": 7.6, "ma": "W3-1607", "t": "3pn"}, {"dt": 83.3, "gia": 4.8, "ma": "W1-1101", "t": "2pn"}, {"dt": 82.8, "gia": 4.9, "ma": "W1-1407", "t": "2pn"}, {"dt": 82.8, "gia": 5, "ma": "W1-12A07", "t": "2pn"}, {"dt": 73.1, "gia": 5.1, "ma": "W2-1510", "t": "2pn"}, {"dt": 82.9, "gia": 5.3, "ma": "W1-1808", "t": "2pn"}, {"dt": 82.9, "gia": 5.3, "ma": "W1-1106", "t": "2pn"}, {"dt": 72.8, "gia": 5.4, "ma": "W3-1810", "t": "2pn"}, {"dt": 82.8, "gia": 5.5, "ma": "W1-1607", "t": "2pn"}, {"dt": 82.5, "gia": 5.6, "ma": "W1-812A", "t": "2pn"}, {"dt": 72.8, "gia": 5.9, "ma": "W2-1512A", "t": "2pn"}, {"dt": 100.1, "gia": 5.6, "ma": "W2-1812B", "t": "2pn1"}, {"dt": 99.5, "gia": 5.9, "ma": "W3-706", "t": "2pn1"}, {"dt": 99.6, "gia": 5.95, "ma": "W3-809", "t": "2pn1"}, {"dt": 99.5, "gia": 6.1, "ma": "W2-703", "t": "2pn1"}, {"dt": 99.6, "gia": 6.3, "ma": "W3-1603", "t": "2pn1"}, {"dt": 99.6, "gia": 6.4, "ma": "W3-2003", "t": "2pn1"}, {"dt": 99.6, "gia": 6.5, "ma": "W3-1403", "t": "2pn1"}, {"dt": 100.1, "gia": 6.6, "ma": "W2-1912B", "t": "2pn1"}, {"dt": 114.2, "gia": 6.7, "ma": "W2-1103A", "t": "3pn"}]}]};
+const snap=docs=>({docs,metadata:{fromCache:false}});
+const col=n=>({onSnapshot(cb){setTimeout(()=>cb(snap(n==='can'?DATA.can.map(u=>({id:u.id,data:()=>u})):n==='ngay'?DATA.ngay.map(d=>({id:d.ngay,data:()=>d})):[])),0);return()=>{}},doc:()=>({})});
+const db={collection:col,doc:()=>({onSnapshot(cb){setTimeout(()=>cb({exists:false,metadata:{fromCache:false},data:()=>undefined}),0);return()=>{}}})};
+window.claude={use:async n=>n==='db'?db:n==='user'?{canEdit:async()=>false}:null};
+})();
+</script>
+<style>#bAdmin{display:none!important}.ghbar{background:#c49a4a;color:#18202e;text-align:center;font-size:13px;font-weight:700;padding:5px 10px}</style>
+</head>
+<body>
+<div class="ghbar">Bảng giá cập nhật ngày 16/12/2026 · Liên hệ Em Giáp 086.907.4386</div>
+<header><div class="hd">
+<img src="logo.svg" alt="GiápHomes">
+<h1>Check căn chuyển nhượng The Wisteria</h1>
+<div class="lay" role="group" aria-label="Giao diện"><button class="chip" data-lay="ngang" aria-pressed="false">Ngang 16:9</button><button class="chip" data-lay="doc" aria-pressed="false">Dọc 9:16</button></div>
+<a class="tel" href="tel:0869074386"><b>086.907.4386</b><span>Em Giáp · Zalo / Gọi</span></a>
+</div></header>
+
+<main>
+<section class="filters" aria-label="Bộ lọc">
+ <div class="grp"><label>Toà</label><span id="fToa"></span></div>
+ <div class="grp"><label>Loại căn</label><span id="fLoai" class="grp"></span></div>
+ <div class="grp"><label for="gMin">Giá (tỷ)</label><input type="number" id="gMin" step="0.1" min="0" placeholder="từ" inputmode="decimal"><span>–</span><input type="number" id="gMax" step="0.1" min="0" placeholder="đến" inputmode="decimal"></div>
+ <div class="grp"><label for="fNt">Nội thất</label><select id="fNt"><option value="">Tất cả</option><option value="co">Có nội thất</option><option value="nb">Nguyên bản</option><option value="?">Chưa ghi</option></select></div>
+ <div class="grp"><label for="fHuong">Hướng BC</label><select id="fHuong"><option value="">Tất cả</option></select></div>
+ <div class="grp"><label><input type="checkbox" id="fTc"> Ẩn căn sổ thế chấp</label></div>
+ <div class="grp"><label for="fQ">Mã căn</label><input type="text" id="fQ" class="search" placeholder="Tìm mã căn, VD 1911" aria-label="Tìm mã căn"><button class="btn" id="fReset">Xoá lọc</button></div>
+ <div class="grp"><button class="btn pri" id="bFind" aria-pressed="false">Xem căn khớp lọc</button></div>
+ <p class="note">Lưu ý: giá đã bao gồm thuế phí sang tên.</p>
+</section>
+
+<div class="row2">
+<section class="mapbox" aria-label="Mặt bằng tầng điển hình">
+ <svg id="map" viewBox="85 75 975 760" role="img" aria-label="Mặt bằng tầng 7 đến 22, toà W1, W2, W3"></svg>
+ <div class="fbar">
+  <div class="mode">
+   <span class="lb">Thông tin hiển thị</span>
+   <button class="sw" id="fMode" role="switch" aria-checked="true"><i></i><span id="fModeT">Áp dụng cho tất cả trục</span></button>
+   <span class="scope" id="fScope"></span>
+   <button class="btn" id="fClear" hidden>Bỏ chọn riêng trục này</button>
+  </div>
+  <div class="fl" id="fields"></div>
+ </div>
+</section>
+
+<section class="panel" aria-live="polite">
+ <div class="ph"><h2 id="pT">Tất cả căn</h2><button class="btn" id="bAll" hidden>Đóng</button><button class="btn" id="bCopy">Chép danh sách</button><p id="pS"></p></div>
+ <div class="list" id="list"></div>
+</section>
+</div>
+
+<section class="rep" aria-label="Báo cáo biến động giá">
+ <div class="rh"><h2 id="rH">Biến động giá The Wisteria</h2></div>
+ <p class="scope" id="rS" style="margin:0"></p>
+ <div class="grp"><span class="lb">Chỉ số</span><button class="chip" data-met="m2" aria-pressed="true">Đơn giá TB (triệu/m²)</button><button class="chip" data-met="tot" aria-pressed="false">Giá TB mỗi căn (tỷ)</button></div>
+ <div class="grp"><span class="lb">Nhóm</span><span id="rG" class="grp"></span></div>
+ <div class="grp"><span class="lb">Khoảng</span><span id="rR" class="grp"></span></div>
+ <div class="kpis" id="rK"></div>
+ <svg id="chart" role="img" aria-label="Biểu đồ biến động giá theo ngày"></svg>
+ <div class="scroll"><table id="rT"></table></div>
+</section>
+
+<section class="guide" id="huong-dan" aria-labelledby="gH">
+ <h2 id="gH">Hướng dẫn sử dụng</h2>
+ <ul>
+  <li><b>Xem căn:</b> rê chuột vào một trục trên mặt bằng để xem nhanh các căn đang rao; bấm vào trục để mở danh sách căn của trục đó, giá từ thấp đến cao. Bấm lại trục hoặc nút "Đóng" để đóng danh sách. Danh sách toàn bộ căn mặc định không hiện; muốn xem căn khớp lọc ở mọi trục thì bấm "Xem N căn khớp lọc".</li>
+  <li><b>Trên điện thoại:</b> chạm một lần vào trục để xem nhanh ở cuối màn hình, chạm lần nữa (hoặc nút "Xem danh sách") để mở danh sách.</li>
+  <li><b>Số ở góc ô:</b> ô vàng ở góc mỗi trục là số căn đang rao khớp bộ lọc; dòng chữ nâu dưới diện tích là giá thấp nhất của trục. Trục có viền vàng đậm là trục có căn rẻ nhất đang khớp lọc.</li>
+  <li><b>So giá nhiều trục:</b> bấm "Xem N căn khớp lọc" dưới bộ lọc để mở danh sách căn khớp lọc ở mọi trục, giá thấp → cao; "Chép danh sách" khi đó chép tất cả để gửi khách. Bấm lại để đóng.</li>
+  <li><b>Tìm mã căn:</b> các trục có căn khớp sẽ nhấp nháy viền vàng; khi chỉ còn một căn khớp, app tự mở trục đó và tô vàng căn đó.</li>
+  <li><b>Bộ lọc đầu trang</b> (toà, loại căn, giá, nội thất, hướng, sổ thế chấp, mã căn) áp cho toàn bộ mặt bằng và danh sách.</li>
+  <li><b>Thông tin hiển thị</b> (dưới mặt bằng, áp cho khung xem nhanh và danh sách): tick các trường muốn hiện. Công tắc bật là áp cho tất cả trục; tắt thì bấm một trục rồi tick để chọn riêng cho trục đó. Trục đang chọn riêng có viền đỏ nét đứt.</li>
+  <li><b>Giao diện:</b> Ngang 16:9 hợp máy tính và màn hình ngang; Dọc 9:16 hợp điện thoại. Chọn ở đầu trang.</li>
+  <li><b>Biến động giá:</b> mỗi lần sửa giá hoặc dán bảng, app tự lưu bảng giá của ngày đó; ngày nào anh mở app mà chưa có mốc thì app tự chốt giá hôm đó. Biểu đồ so đơn giá hoặc giá trung bình toàn Wisteria và từng loại diện tích.</li>
+  <li><b>Số liệu:</b> diện tích theo mặt bằng tầng 7–22 của chủ đầu tư; giá chào đã gồm hoa hồng và thuế phí sang tên. Bảng giá cập nhật ngày 16/12/2026.</li>
+ </ul>
+</section>
+</main>
+
+<footer>
+<span>GiápHomes · Em Giáp 086.907.4386</span>
+<span><span class="status" id="st">Đang tải dữ liệu…</span> <button class="btn" id="bAdmin" hidden>Quản lý dữ liệu</button></span>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="dlg">
+ <div class="tabs"><button class="chip" data-tab="form" aria-pressed="true">Thêm / sửa căn</button><button class="chip" data-tab="paste" aria-pressed="false">Dán bảng Excel</button><button class="chip" id="bPw" hidden>Đổi mật khẩu nguồn</button><button class="chip" id="bPwE" hidden>Đổi mật khẩu sửa</button><button class="chip" id="bLockE" hidden>Khoá quyền sửa</button></div>
+ <div id="tForm">
+  <h2 id="dT">Thêm căn</h2>
+  <form id="fm" class="fm">
+   <label>Mã căn *<input type="text" name="ma" required placeholder="W2-1911"></label>
+   <label>Giá chào (tỷ) *<input type="number" name="gia" step="0.01" min="0" required placeholder="7.8"></label>
+   <label>Diện tích (m²)<input type="number" name="dt" step="0.1" min="0"></label>
+   <label>Hướng ban công (tự theo trục)<input type="text" name="huong" readonly tabindex="-1" placeholder="Gõ mã căn để hiện hướng" style="opacity:.75"></label>
+   <label class="w">Nội thất / mô tả<input type="text" name="noithat" placeholder="Full đồ, nguyên bản CĐT…"></label>
+   <label class="w">Sổ thế chấp (để trống nếu không)<input type="text" name="thechap" placeholder="VD: đang thế chấp VCB 2 tỷ"></label>
+   <label class="w">Ghi chú<textarea name="ghichu" rows="2" placeholder="VD: chủ cần bán gấp, xem nhà sau 18h"></textarea></label>
+   <label>Nguồn (mã hoá)<input type="text" name="nguon" placeholder=""></label>
+   <label>Loại căn (ghi chú)<input type="text" name="loai" placeholder="dual key"></label>
+   <label class="w">Link ảnh chỉ căn / ảnh căn hộ<input type="url" name="anh" placeholder="https://…"></label>
+   <label class="w" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="ban" style="width:18px;height:18px"> Đã bán / tạm ẩn</label>
+  </form>
+  <div class="msg" id="fMsg"></div>
+  <div class="acts"><button class="btn del" id="bDel" hidden>Xoá căn</button><button class="btn" data-close>Đóng</button><button class="btn pri" id="bSave">Lưu</button></div>
+ </div>
+ <div id="tPaste" hidden>
+  <h2>Dán bảng từ Excel</h2>
+  <p>Bôi đen các dòng trong file (cột CĂN · TẦNG · TOÀ · DT · LOẠI · MÔ TẢ · HƯỚNG · GIÁ), Ctrl+C rồi dán vào đây. Căn đã có cùng mã + nguồn sẽ được cập nhật giá, giữ nguyên link ảnh và ghi chú thế chấp.</p>
+  <label class="lb" for="pNguon">Nguồn của bảng này</label>
+  <input type="text" id="pNguon" value="" style="width:100%;margin-bottom:8px">
+  <textarea id="pTxt" rows="7" style="width:100%" placeholder="Dán ở đây"></textarea>
+  <div class="prev" id="pPrev" hidden></div>
+  <div class="msg" id="pMsg"></div>
+  <div class="acts"><button class="btn" data-close>Đóng</button><button class="btn pri" id="bImp" disabled>Nhập</button></div>
+ </div>
+</div></div>
+
+<div class="ov" id="ovK" role="dialog" aria-modal="true" aria-labelledby="kT"><div class="dlg sm">
+ <h2 id="kT">Mở khoá nguồn</h2>
+ <p id="kP">Nhập mật khẩu để xem và lọc theo nguồn hàng.</p>
+ <form id="kf">
+  <input type="password" id="k1" placeholder="Mật khẩu" autocomplete="current-password" style="width:100%;margin-bottom:8px">
+  <input type="password" id="k2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" style="width:100%;margin-bottom:8px" hidden>
+  <label style="display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px"><input type="checkbox" id="kR" checked style="width:18px;height:18px"> Nhớ trên máy này</label>
+  <div class="msg" id="kMsg"></div>
+  <div class="acts"><button type="button" class="btn" data-kclose>Đóng</button><button class="btn pri" id="kGo">Mở khoá</button></div>
+ </form>
+</div></div>
+
+<script>
+{
+const T={'2pn':['2 PN','--t2pn'],'2pn1':['2 PN + 1','--t2pn1'],'3pn':['3 PN','--t3pn'],'4pn':['4 PN','--t4pn'],'dk':['4 PN Dualkey','--tdk']};
+const AX={};
+const A=(toa,truc,t,dt,x,y,w,h,cut)=>{AX[toa+'-'+truc]={k:toa+'-'+truc,toa,truc,t,dt,x,y,w,h,cut}};
+// Diện tích theo mặt bằng tầng 7–22 của CĐT. Mỗi ô có diện tích hình tỉ lệ với diện tích căn (≈45,5 đơn vị²/m²):
+// dãy dọc W1 sâu 53 → dài 0,859/m²; dãy ngang W2, W3 sâu 66 → dài 0,66/m². '|' = thang bộ (TB) hoặc lõi thang máy (TM).
+const CORES=[];
+function lay(toa,x,y,d,k,vert,items){
+ for(const it of items){
+  if(it[0]==='|'){const L=it[1];CORES.push(vert?{x,y,w:d,h:L,kind:it[2]}:{x,y,w:L,h:d,kind:it[2]});vert?y+=L:x+=L;continue}
+  const L=it[2]*k;vert?A(toa,it[0],it[1],it[2],x,y,d,L,it[3]):A(toa,it[0],it[1],it[2],x,y,L,d,it[3]);vert?y+=L:x+=L;
+ }
+}
+// W1 căn mép trên thẳng W2 (y 130), mép dưới thẳng W3 (y 786)
+lay('W1',128,130,62,0.8433,true,[['11','3pn',114.5,'tl'],['10','3pn',108.7],['09','2pn',82.9],['08','2pn',82.9],['07','2pn',82.8],['06','2pn',82.9],['05','3pn',108.7],['03A','3pn',114.5,'bl']]);
+lay('W1',200,130,62,0.8433,true,[['12','4pn',132.2],['|',20,'TB'],['12A','2pn',82.5],['12B','3pn',110.0],['|',91,'TM'],['01','2pn',83.3],['02','2pn',82.4],['|',20,'TB'],['03','4pn',132.2]]);
+lay('W2',340,130,66,0.66,false,[['03A','3pn',114.2],['|',18,'TB'],['03','2pn1',99.5],['02','3pn',138.1],['01','dk',136.1]]);
+lay('W2',340,206,66,0.66,false,[['05','dk',142.2],['06','2pn1',99.6],['07','3pn',138.8],['|',88,'TM'],['12B','2pn1',100.1],['12A','2pn',72.8],['|',16,'TB'],['12','3pn',114.2]]);
+lay('W2',592,282,66,0.66,false,[['08','dk',136.1],['09','2pn1',99.6],['10','2pn',73.1],['11','dk',142.2]]);
+lay('W3',592,568,66,0.66,false,[['08','dk',136.1],['09','2pn1',99.6],['10','2pn',72.8],['|',16,'TB'],['11','3pn',114.2]]);
+lay('W3',340,644,66,0.66,false,[['05','3pn',114.2],['|',18,'TB'],['06','2pn1',99.5],['07','3pn',138.6],['|',88,'TM'],['12B','2pn1',100.1],['12A','2pn',73.1],['12','dk',142.2]]);
+lay('W3',340,720,66,0.66,false,[['03A','dk',142.2],['03','2pn1',99.6],['02','3pn',138.1],['01','dk',136.1]]);
+
+const FIELDS=[['gia','Giá'],['dongia','Đơn giá/m²'],['bien','Biến động giá'],['dt','Diện tích'],['tang','Tầng'],['huong','Hướng ban công'],['noithat','Nội thất / mô tả'],['thechap','Sổ thế chấp'],['anh','Link ảnh'],['capnhat','Ngày cập nhật'],['loai','Loại căn'],['nguon','Nguồn']];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let shown=new Set(store.get('wst-fields3',['gia','dongia','bien','dt','huong','noithat','thechap','nguon','anh']));
+if(!store.get('wst-gc')){shown.add('ghichu');store.set('wst-fields3',[...shown]);store.set('wst-gc',1)}
+const mk=()=>({toa:new Set(),loai:new Set(),min:'',max:'',nt:'',huong:'',tc:false,q:'',nguon:''});
+const clone=f=>({...f,toa:new Set(f.toa),loai:new Set(f.loai)});
+const G=mk(),FA={};
+let allMode=store.get('wst-all',true);
+let showAll=false,tipK=null,lastPT='mouse',hitRow=null;
+let units=[],sel=null,db=null,canEdit=null,editId=null,parsed=[],adminOn=false;
+let KEY=null,cfg=undefined,kMode='unlock';
+// mật khẩu sửa dữ liệu (riêng với mật khẩu nguồn): chưa nhập đúng thì không thêm / sửa / dán bảng được
+let EKEY=null,cfgSua=undefined;const SALT_SUA='giaphomes-wisteria-sua-v1';
+const srcCache=new Map();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtG=g=>(Math.round(g*1000)/1000).toLocaleString('vi-VN',{maximumFractionDigits:3})+' tỷ';
+const fmtA=n=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
+const slug=s=>fold(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const vnDate=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''};
+function parseMa(raw){
+ const s=String(raw||'').toUpperCase().replace(/[\s.]/g,'');
+ const m=/^(W[123])-?(\d{1,2}A?)(\d{2}[AB]?)$/.exec(s);
+ return m?{ma:m[1]+'-'+m[2]+m[3],toa:m[1],tang:m[2],truc:m[3]}:null;
+}
+// hướng ban công cố định theo trục (anh Giáp xác nhận 16/12), không phụ thuộc bảng nguồn
+const HUONG={W1:{'Tây Nam':['11','10','09','08','07','06','05','03A'],'Đông Bắc':['12','12A','12B','01','02','03']},
+ W2:{'Tây Bắc':['03A','03','02','01','12B','12A','12'],'Đông Nam':['05','06','07','08','09','10','11']},
+ W3:{'Tây Bắc':['05','06','07','08','09','10','11'],'Đông Nam':['12B','12A','12','03A','03','02','01']}};
+const huongOf=u=>{const t=HUONG[u.toa]||{};for(const h in t)if(t[h].includes(u.truc))return h;return chuanHuong(u.huong)};
+function chuanHuong(s){
+ const t=fold(s).replace(/taay/g,'tay').replace(/\s+/g,' ').trim();
+ const map={'dong nam':'Đông Nam','dong bac':'Đông Bắc','tay nam':'Tây Nam','tay bac':'Tây Bắc','dong':'Đông','tay':'Tây','nam':'Nam','bac':'Bắc'};
+ return map[t]||String(s||'').trim();
+}
+const ntKind=s=>{const f=fold(s);if(!f.trim())return '?';if(/nguyen ban/.test(f))return 'nb';return 'co'};
+const okUrl=u=>/^https:\/\//i.test(u||'');
+const dtOf=u=>u.dt||(AX[u.toa+'-'+u.truc]||{}).dt;
+const dg=u=>{const d=dtOf(u);return d?(u.gia*1000/d).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr/m²':''};
+
+// ---- mã hoá nguồn ----
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=a=>{let s='';for(const b of new Uint8Array(a))s+=String.fromCharCode(b);return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pw,salt='giaphomes-wisteria-nguon-v1'){
+ const base=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode(salt),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+}
+async function encS(key,s){const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(s)))}
+async function decS(key,t){const [i,c]=String(t).split('.');return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(i)},key,ub64(c)))}
+const seeSrc=()=>!!KEY||(cfg===null&&canEdit===true);
+async function decryptAll(){
+ if(KEY)for(const u of units)if(u.nguonEnc&&!srcCache.has(u.nguonEnc)){try{srcCache.set(u.nguonEnc,await decS(KEY,u.nguonEnc))}catch(e){srcCache.set(u.nguonEnc,null)}}
+ for(const u of units)u.src=u.nguonEnc?(KEY?srcCache.get(u.nguonEnc)??null:null):(u.nguon||null);
+}
+
+// ---- bộ lọc chung / riêng ----
+const filt=()=>G,view=()=>G,tgt=()=>G;
+function match(u){
+ if(u.ban)return false;
+ const f=filt(u.toa+'-'+u.truc),ax=AX[u.toa+'-'+u.truc];
+ if(f.toa.size&&!f.toa.has(u.toa))return false;
+ if(f.loai.size&&!(ax&&f.loai.has(ax.t)))return false;
+ if(f.min!==''&&u.gia<+f.min)return false;
+ if(f.max!==''&&u.gia>+f.max)return false;
+ if(f.nt&&ntKind(u.noithat)!==f.nt)return false;
+ if(f.huong&&huongOf(u)!==f.huong)return false;
+ if(f.tc&&String(u.thechap||'').trim())return false;
+ if(f.q&&!fold(u.ma).replace(/[^a-z0-9]/g,'').includes(fold(f.q).replace(/[^a-z0-9]/g,'')))return false;
+ return true;
+}
+const byAxis=()=>{const m={};for(const u of units)if(match(u)){const k=u.toa+'-'+u.truc;(m[k]=m[k]||[]).push(u)}for(const k in m)m[k].sort((a,b)=>a.gia-b.gia);return m};
+
+const pill=(x,y,t)=>`<rect x="${x-46}" y="${y-15}" width="92" height="26" rx="13" fill="#b3261e"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${t}</text>`;
+function core(c){
+ const {x,y,w,h,kind}=c,cx=x+w/2,cy=y+h/2;
+ let s=`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" rx="2" fill="${kind==='TM'?'#d5d9e0':'#e6e9ee'}" stroke="#9aa3b2"/>`;
+ if(kind==='TM')s+=`<text x="${cx}" y="${cy-3}" text-anchor="middle" font-size="10" font-weight="700" fill="#3a4250">Thang máy</text><text x="${cx}" y="${cy+10}" text-anchor="middle" font-size="9" fill="#3a4250">Kỹ thuật</text>`;
+ else s+=w>=h?`<text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="8" fill="#3a4250">Thang bộ</text>`:`<text transform="translate(${cx+3} ${cy}) rotate(-90)" text-anchor="middle" font-size="8" fill="#3a4250">Thang bộ</text>`;
+ return s;
+}
+function shape(a,fill){
+ const x=a.x+1,y=a.y+1,w=a.w-2,h=a.h-2,c=18;
+ if(a.cut==='tl')return `<polygon class="sh" points="${x+c},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h} ${x},${y+c}" fill="${fill}"/>`;
+ if(a.cut==='bl')return `<polygon class="sh" points="${x},${y} ${x+w},${y} ${x+w},${y+h} ${x+c},${y+h} ${x},${y+h-c}" fill="${fill}"/>`;
+ return `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}"/>`;
+}
+function compass(){
+ const L=[['B',60],['Đ',150],['N',240],['T',330]].map(([t,d])=>{const r=d*Math.PI/180;return `<text x="${(44*Math.sin(r)).toFixed(1)}" y="${(-44*Math.cos(r)+4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${t==='B'?'#d0342c':'#5b6576'}">${t}</text>`}).join('');
+ return `<g transform="translate(440 458)"><circle r="32" fill="none" stroke="#9aa3b2"/><g transform="rotate(60)"><path d="M0-32L7 0H-7Z" fill="#d0342c"/><path d="M0 32L7 0H-7Z" fill="#18202e"/></g><circle r="3" fill="#fff" stroke="#18202e"/>${L}</g>`;
+}
+function drawMap(){
+ const g=byAxis();
+ let s=`<rect x="950" y="75" width="110" height="760" fill="#3a3f47"/><line x1="1005" y1="85" x2="1005" y2="825" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>
+ <rect x="988" y="360" width="34" height="190" fill="#3a3f47"/>
+ <text transform="translate(1014 455) rotate(-90)" text-anchor="middle" fill="#f3d56c" font-size="24" font-weight="800">QUỐC LỘ 32</text>
+ <line x1="1032" y1="320" x2="1032" y2="118" stroke="#fff" stroke-width="5"/><polygon points="1032,92 1020,120 1044,120" fill="#fff"/>
+ <text transform="translate(1052 215) rotate(-90)" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">ĐAN PHƯỢNG</text>
+ <line x1="978" y1="590" x2="978" y2="792" stroke="#fff" stroke-width="5"/><polygon points="978,818 966,790 990,790" fill="#fff"/>
+ <text transform="translate(964 690) rotate(-90)" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">CẦU GIẤY</text>
+ <rect x="612" y="364" width="262" height="188" rx="8" fill="#4fc3f7" stroke="#2196c9" stroke-width="2"/><text x="743" y="470" text-anchor="middle" font-size="34" font-weight="800" fill="#0d3d56">BỂ BƠI</text>
+ ${CORES.map(core).join('')}
+ <text x="520" y="104" text-anchor="middle" class="mt" font-size="18">TÂY BẮC</text><text x="520" y="816" text-anchor="middle" class="mt" font-size="18">ĐÔNG NAM</text>
+ <text transform="translate(106 455) rotate(-90)" text-anchor="middle" class="mt" font-size="18">TÂY NAM</text><text transform="translate(925 455) rotate(90)" text-anchor="middle" class="mt" font-size="18">ĐÔNG BẮC</text>
+ ${pill(195,810,'TOÀ W1')}${pill(760,104,'TOÀ W2')}${pill(760,812,'TOÀ W3')}${compass()}`;
+ const mins=Object.values(g).filter(L=>L.length).map(L=>L[0].gia),minAll=mins.length?Math.min(...mins):null;
+ for(const k in AX){
+  const a=AX[k],n=(g[k]||[]).length,f=filt(k),mn=n?g[k][0].gia:null;
+  const off=(f.toa.size&&!f.toa.has(a.toa))||(f.loai.size&&!f.loai.has(a.t));
+  const cx=a.x+a.w/2,cy=a.y+a.h/2;
+  s+=`<g class="u${n?' has':''}${sel===k?' sel':''}${off?' off':''}${G.q&&n?' blink':''}" data-k="${k}" tabindex="0" role="button" aria-label="Trục ${k}, ${fmtA(a.dt)} mét vuông, ${n} căn đang rao">${shape(a,`var(${T[a.t][1]})`)}
+  <text x="${cx}" y="${cy-1}" text-anchor="middle" font-size="15" font-weight="800" fill="#18202e">${a.truc}</text>
+  <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="10.5" font-weight="500" fill="#18202e">${fmtA(a.dt)}m²</text>
+  ${n?`<text x="${cx}" y="${cy+27}" text-anchor="middle" font-size="10" font-weight="800" fill="#6b4e12">${fmtG(mn)}</text>`:''}
+  ${n&&mn===minAll?`<rect class="re" x="${a.x+1.5}" y="${a.y+1.5}" width="${a.w-3}" height="${a.h-3}" rx="3" fill="none" stroke="#c49a4a" stroke-width="3.5"/>`:''}
+  ${!allMode&&SA[k]?`<rect x="${a.x+3}" y="${a.y+3}" width="${a.w-6}" height="${a.h-6}" rx="3" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="4 3"/>`:''}
+  ${n?`<circle cx="${a.x+a.w-10}" cy="${a.y+11}" r="9.5" fill="#c49a4a" stroke="#18202e"/><text x="${a.x+a.w-10}" y="${a.y+15}" text-anchor="middle" font-size="11" font-weight="800" fill="#18202e">${n}</text>`:''}</g>`;
+ }
+ $('map').innerHTML=s;
+ if(tipK)showSheet(tipK); // khung xem nhanh trên điện thoại đang mở thì cập nhật theo bộ lọc mới
+}
+
+function line(u){
+ const p=[],sh=fieldsFor(u.toa+'-'+u.truc);
+ if(sh.has('bien')&&u.giaCu&&u.giaCu!==u.gia)p.push(`<span class="${u.gia<u.giaCu?'dn':'up'}">${u.gia<u.giaCu?'↓ giảm':'↑ tăng'} từ ${fmtG(u.giaCu)}${u.ngayDoi?' ('+esc(vnDate(u.ngayDoi))+')':''}</span>`);
+ if(sh.has('tang'))p.push('Tầng <b>'+esc(u.tang)+'</b>');
+ if(sh.has('dt')&&u.dt)p.push('<b>'+esc(u.dt)+' m²</b>');
+ if(sh.has('loai')&&u.loai)p.push(esc(u.loai));
+ if(sh.has('noithat'))p.push(u.noithat?esc(u.noithat):'<i>chưa ghi nội thất</i>');
+ if(sh.has('huong')&&huongOf(u))p.push('BC '+esc(huongOf(u)));
+ if(sh.has('thechap')&&String(u.thechap||'').trim())p.push('<span class="tc">Sổ thế chấp: '+esc(u.thechap)+'</span>');
+ if(sh.has('ghichu')&&String(u.ghichu||'').trim())p.push('Ghi chú: '+esc(u.ghichu));
+ if(sh.has('capnhat')&&u.capnhat)p.push('cập nhật '+esc(vnDate(u.capnhat)));
+ let s=p.join(' · ');
+ if(sh.has('nguon')&&KEY&&u.src)s+=(s?' ':'')+'<span class="src">('+esc(u.src)+')</span>';
+ if(sh.has('anh')&&okUrl(u.anh))s+=` · <a href="${esc(u.anh)}" target="_blank" rel="noopener">Xem ảnh</a>`;
+ return s;
+}
+function drawList(){
+ const g=byAxis();let L;
+ const nAll=units.filter(match).length;$('bFind').textContent=showAll?'Đóng danh sách khớp lọc':'Xem '+nAll+' căn khớp lọc';$('bFind').setAttribute('aria-pressed',showAll);
+ if(sel){
+  const a=AX[sel];L=g[sel]||[];
+  $('pT').textContent='Trục '+sel;
+  $('pS').textContent=T[a.t][0]+' · '+fmtA(a.dt)+' m² · '+L.length+' căn đang bán khớp bộ lọc · giá đã bao gồm thuế phí sang tên';
+  $('bAll').hidden=false;$('bCopy').hidden=false;
+ }else if(showAll){
+  // chỉ mở khi anh bấm "Xem N căn khớp lọc"
+  L=units.filter(match).sort((a,b)=>a.gia-b.gia);
+  $('pT').textContent='Căn khớp bộ lọc';
+  $('pS').textContent=L.length+' căn ở mọi trục, giá thấp → cao · giá đã bao gồm thuế phí sang tên';
+  $('bAll').hidden=false;$('bCopy').hidden=false;
+ }else{
+  // danh sách tất cả căn chạy ngầm: không hiện, chỉ dùng cho số đếm trên mặt bằng
+  $('list').innerHTML='';
+  if(document.body.classList.contains('ngang')){
+   // giao diện ngang: giữ cột bên phải để mặt bằng không co giãn khi bấm trục
+   document.querySelector('.panel').hidden=false;document.querySelector('.row2').classList.remove('nosel');
+   $('pT').textContent='Chưa chọn trục';$('pS').textContent='Bấm một trục trên mặt bằng để xem các căn đang bán.';
+   $('bAll').hidden=true;$('bCopy').hidden=true;
+  }else{
+   document.querySelector('.panel').hidden=true;document.querySelector('.row2').classList.add('nosel');
+  }
+  return;
+ }
+ document.querySelector('.panel').hidden=false;document.querySelector('.row2').classList.remove('nosel');
+ const sold=(sel&&adminOn)?units.filter(u=>u.ban&&u.toa+'-'+u.truc===sel):[];
+ $('list').innerHTML=L.concat(sold).map(u=>`<div class="it${u.ban?' sold':''}${u.id===hitRow?' hit':''}"><span class="ma">${esc(u.ma)}${u.ban?' · đã ẩn':''}</span><span class="gia">${px(u)}</span><span class="ds">${line(u)}</span>${adminOn?`<button class="btn ed" data-ed="${esc(u.id)}">Sửa</button>`:''}</div>`).join('')||`<div class="empty">${units.length?'Không có căn nào khớp.':'Chưa có dữ liệu.'}</div>`;
+}
+// trường thông tin: chung (shown) hoặc riêng từng trục (SA[k])
+const SA={};for(const [k,v] of Object.entries(store.get('wst-sa',{})))if(Array.isArray(v))SA[k]=new Set(v);
+const saveSA=()=>store.set('wst-sa',Object.fromEntries(Object.entries(SA).map(([k,v])=>[k,[...v]])));
+const fieldsFor=k=>(!allMode&&SA[k])||shown;
+const curSet=()=>(!allMode&&sel)?(SA[sel]||shown):shown;
+const px=u=>{const sh=fieldsFor(u.toa+'-'+u.truc);return (sh.has('gia')?fmtG(u.gia):'')+(sh.has('dongia')&&dg(u)?`<small>${dg(u)}</small>`:'')};
+function drawFields(){
+ const cs=curSet();
+ $('fields').innerHTML=FIELDS.map(([k,n])=>{
+  if(k!=='nguon')return `<label><input type="checkbox" data-f="${k}" ${cs.has(k)?'checked':''}> ${n}</label>`;
+  if(KEY)return `<label><input type="checkbox" data-f="nguon" ${cs.has(k)?'checked':''}> Nguồn</label><button class="lk" data-lock="off">Khoá nguồn</button><button class="lk" data-lock="bak">Tải bản sao lưu nguồn</button>`;
+  if(cfg===undefined)return '';
+  if(cfg===null)return adminOn?`<button class="lk" data-lock="set">Nguồn · đặt mật khẩu</button>`:'';
+  return `<button class="lk" data-lock="open">Nguồn · nhập mật khẩu</button>`;
+ }).join('');
+}
+function fillSelects(){
+ const hs=[...new Set(units.map(huongOf).filter(Boolean))].sort();
+ $('fHuong').innerHTML='<option value="">Tất cả</option>'+hs.map(h=>`<option>${esc(h)}</option>`).join('');
+}
+function syncUI(){
+ const f=view();
+ document.querySelectorAll('[data-toa]').forEach(b=>b.setAttribute('aria-pressed',f.toa.has(b.dataset.toa)));
+ document.querySelectorAll('[data-loai]').forEach(b=>b.setAttribute('aria-pressed',f.loai.has(b.dataset.loai)));
+ $('gMin').value=f.min;$('gMax').value=f.max;$('fNt').value=f.nt;$('fHuong').value=f.huong;$('fTc').checked=f.tc;$('fQ').value=f.q;
+ $('fMode').setAttribute('aria-checked',allMode);
+ $('fModeT').textContent=allMode?'Áp dụng cho tất cả trục':'Chọn riêng từng trục';
+ $('fScope').textContent=allMode?'':(sel?(SA[sel]?'Đang chọn riêng cho trục '+sel:'Trục '+sel+' đang theo lựa chọn chung'):'Chưa chọn trục');
+ $('fClear').hidden=!(!allMode&&sel&&SA[sel]);
+ $('bPw').hidden=!(KEY&&canEdit!==false);
+}
+function render(){syncUI();drawMap();drawList();drawFields()}
+
+// ---- sự kiện bộ lọc ----
+$('fToa').innerHTML=['W1','W2','W3'].map(t=>`<button class="chip" data-toa="${t}" aria-pressed="false">${t}</button>`).join(' ');
+$('fLoai').innerHTML=Object.entries(T).map(([k,v])=>`<button class="chip" data-loai="${k}" aria-pressed="false"><i class="dot" style="background:var(${v[1]})"></i>${v[0]}</button>`).join('');
+drawFields();
+document.querySelector('.filters').addEventListener('click',e=>{
+ const b=e.target.closest('[data-toa],[data-loai]');if(!b)return;
+ const f=tgt(),set=b.dataset.toa?f.toa:f.loai,v=b.dataset.toa||b.dataset.loai;
+ set.has(v)?set.delete(v):set.add(v);render();
+});
+const inp=(id,k,ev='input')=>$(id).addEventListener(ev,e=>{tgt()[k]=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();syncUI();drawMap();drawList()});
+inp('gMin','min');inp('gMax','max');inp('fNt','nt','change');inp('fHuong','huong','change');inp('fTc','tc','change');inp('fQ','q');
+$('fReset').onclick=()=>{Object.assign(G,mk());render()};
+$('fClear').onclick=()=>{delete SA[sel];saveSA();render()};
+$('fMode').onclick=()=>{allMode=!allMode;store.set('wst-all',allMode);render()};
+$('fields').addEventListener('change',e=>{
+ const k=e.target.dataset.f;if(!k)return;
+ let set=shown;
+ if(!allMode&&sel){set=SA[sel]||(SA[sel]=new Set(shown))}
+ e.target.checked?set.add(k):set.delete(k);
+ if(set===shown)store.set('wst-fields3',[...shown]);else saveSA();
+ syncUI();drawMap();drawList();
+});
+// giao diện ngang 16:9 / dọc 9:16
+let giaoDien=store.get('wst-lay',innerWidth<innerHeight?'doc':'ngang');
+const setLay=v=>{giaoDien=v;document.body.classList.toggle('doc',v==='doc');document.body.classList.toggle('ngang',v==='ngang');document.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===v));store.set('wst-lay',v);try{drawList()}catch(e){}};
+setLay(giaoDien);
+document.querySelector('.lay').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(b)setLay(b.dataset.lay)});
+$('bAll').onclick=()=>{sel=null;showAll=false;hitRow=null;render()};
+$('bFind').onclick=()=>{showAll=!showAll;sel=null;hitRow=null;render();if(showAll)toPanel()};
+
+// ---- mặt bằng: bấm + rê chuột ----
+// khi danh sách nằm dưới mặt bằng và đang khuất màn hình thì tự cuộn tới
+const toPanel=()=>{const p=document.querySelector('.panel'),r=p.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<60)p.scrollIntoView({behavior:'smooth',block:'start'})};
+const pick=(k,force)=>{sel=(!force&&sel===k)?null:k;showAll=false;hitRow=null;render();if(sel)toPanel()};
+const tip=$('tip');
+const tipHTML=k=>{const a=AX[k],L=byAxis()[k]||[];return `<h3>Trục ${k} · ${T[a.t][0]}</h3><div class="s">${fmtA(a.dt)} m² · ${L.length?L.length+' căn đang rao':'chưa có căn khớp bộ lọc'}${!allMode&&SA[k]?' · hiển thị riêng':''}</div>`+
+  L.map(u=>`<div class="l"><span><b>${esc(u.ma)}</b><br><span class="s">${line(u)}</span></span><b>${px(u)}</b></div>`).join('')+(L.length?'<div class="s"><i>Giá đã bao gồm thuế phí sang tên</i></div>':'')};
+// điện thoại: chạm lần 1 hiện khung xem nhanh ở cuối màn hình, chạm lần 2 (hoặc nút) mở danh sách
+const hideSheet=()=>{tip.classList.remove('sheet');tip.style.display='none';tipK=null};
+const showSheet=k=>{tipK=k;tip.classList.add('sheet');tip.style.left=tip.style.top='';tip.innerHTML=tipHTML(k)+`<div class="sb"><button class="btn pri" data-open="${k}">Xem danh sách trục ${k}</button><button class="btn" data-x="1">Đóng</button></div>`;tip.style.display='block'};
+$('map').addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse'});
+$('map').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')lastPT='mouse'});
+$('map').addEventListener('click',e=>{
+ const g=e.target.closest('.u');if(!g)return;const k=g.dataset.k;
+ if(lastPT==='touch'||lastPT==='pen'){if(tipK!==k){showSheet(k);return}hideSheet();pick(k,true);return}
+ pick(k);
+});
+tip.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const k=o.dataset.open;hideSheet();pick(k,true)}else if(e.target.closest('[data-x]'))hideSheet()});
+document.addEventListener('pointerdown',e=>{if(tipK&&!e.target.closest('#tip')&&!e.target.closest('#map'))hideSheet()});
+$('map').addEventListener('keydown',e=>{const g=e.target.closest('.u');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
+$('map').addEventListener('mousemove',e=>{
+ if(lastPT!=='mouse'||tipK)return;
+ const g=e.target.closest('.u');if(!g){tip.style.display='none';return}
+ tip.innerHTML=tipHTML(g.dataset.k);
+ tip.style.display='block';
+ const r=tip.getBoundingClientRect();let x=e.clientX+16,y=e.clientY+16;
+ if(x+r.width>innerWidth-8)x=e.clientX-r.width-16;if(y+r.height>innerHeight-8)y=Math.max(8,innerHeight-r.height-8);
+ tip.style.left=x+'px';tip.style.top=y+'px';
+});
+$('map').addEventListener('mouseleave',()=>{if(!tipK)tip.style.display='none'});
+// tìm mã căn: chỉ còn 1 căn khớp thì tự mở trục đó và tô vàng dòng căn
+$('fQ').addEventListener('input',()=>{
+ if(!G.q){hitRow=null;return}
+ const L=units.filter(match);
+ if(L.length===1){const u=L[0];sel=u.toa+'-'+u.truc;showAll=false;hitRow=u.id;render();toPanel();const el=document.querySelector('#list .it.hit');if(el)el.scrollIntoView({block:'nearest'})}
+ else hitRow=null;
+});
+
+// ---- chép danh sách (không kèm nguồn, để gửi khách) ----
+$('bCopy').onclick=async()=>{
+ const L=sel?(byAxis()[sel]||[]):units.filter(match).sort((a,b)=>a.gia-b.gia);
+ const t=(sel?'Trục '+sel:'The Wisteria')+' – căn chuyển nhượng\n'+L.map(u=>{
+  const p=[u.ma,fmtG(u.gia)+(dg(u)?' ('+dg(u)+')':'')];if(u.dt)p.push(u.dt+'m²');if(u.noithat)p.push(u.noithat);if(String(u.thechap||'').trim())p.push('Sổ thế chấp: '+u.thechap);
+  return '• '+p.join(' – ');
+ }).join('\n')+'\nGiá đã bao gồm thuế phí sang tên.\nEm Giáp 086.907.4386';
+ try{await navigator.clipboard.writeText(t);$('bCopy').textContent='Đã chép'}catch(e){$('bCopy').textContent='Không chép được'}
+ setTimeout(()=>$('bCopy').textContent='Chép danh sách',1800);
+};
+
+// ---- khoá nguồn ----
+const ovK=$('ovK');
+function openK(mode){
+ kMode=mode;$('kMsg').textContent='';$('k1').value='';$('k2').value='';
+ const one=mode==='unlock'||mode==='eopen';
+ $('k2').hidden=one;
+ $('kT').textContent={unlock:'Mở khoá nguồn',set:'Đặt mật khẩu nguồn',change:'Đổi mật khẩu nguồn',eopen:'Mật khẩu sửa dữ liệu',eset:'Đặt mật khẩu sửa dữ liệu',echange:'Đổi mật khẩu sửa dữ liệu'}[mode];
+ $('kP').textContent={unlock:'Nhập mật khẩu để xem và lọc theo nguồn hàng.',set:'Tên nguồn sẽ được mã hoá bằng mật khẩu này. Người không có mật khẩu không xem được nguồn. Quên mật khẩu thì không khôi phục được tên nguồn, anh nhớ ghi lại.',change:'Mọi nguồn sẽ được mã hoá lại bằng mật khẩu mới.',eopen:'Nhập mật khẩu để thêm, sửa, xoá căn hoặc dán bảng giá.',eset:'Từ nay ai muốn thêm, sửa, xoá căn hoặc dán bảng giá đều phải nhập mật khẩu này. Nên đặt khác mật khẩu nguồn.',echange:'Người đang nhớ mật khẩu cũ trên máy sẽ phải nhập mật khẩu mới.'}[mode];
+ $('kGo').textContent=one?'Mở khoá':'Lưu mật khẩu';
+ ovK.classList.add('on');$('k1').focus();
+}
+// sao lưu nguồn ra file Excel (CSV) trên máy anh, phòng khi quên mật khẩu
+async function bakNguon(b){
+ if(!KEY)return;
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const L=units.filter(u=>!u.ban).slice().sort((a,b)=>String(a.src||'').localeCompare(String(b.src||''),'vi')||a.ma.localeCompare(b.ma));
+ const csv='﻿'+['Mã căn,Giá (tỷ),Nguồn',...L.map(u=>[q(u.ma),q(u.gia),q(u.src||'')].join(','))].join('\r\n');
+ let saved=false,copied=false;
+ try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:'sao_luu_nguon_wisteria_'+today()+'.csv',data:csv});saved=true}}catch(e){}
+ if(!saved){try{await navigator.clipboard.writeText(csv.slice(1));copied=true}catch(e){}}
+ b.textContent=saved?'Đã tải file sao lưu':copied?'Không tải được, đã chép vào bộ nhớ tạm':'Không tải được';setTimeout(()=>b.textContent='Tải bản sao lưu nguồn',2500);
+}
+$('fields').addEventListener('click',e=>{
+ const b=e.target.closest('[data-lock]');if(!b)return;
+ if(b.dataset.lock==='bak'){bakNguon(b);return}
+ if(b.dataset.lock==='off'){KEY=null;store.del('wst-key');srcCache.clear();decryptAll().then(()=>{drawFields();render()})}
+ else openK(b.dataset.lock==='set'?'set':'unlock');
+});
+$('bPw').onclick=()=>{ov.classList.remove('on');openK('change')};
+ovK.addEventListener('click',e=>{if(e.target===ovK||e.target.closest('[data-kclose]'))ovK.classList.remove('on')});
+async function rememberKey(k){if($('kR').checked){try{store.set('wst-key',b64(await crypto.subtle.exportKey('raw',k)))}catch(e){}}}
+async function afterUnlock(){shown.add('nguon');store.set('wst-fields3',[...shown]);await decryptAll();fillSelects();drawFields();render()}
+$('kf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const p1=$('k1').value,p2=$('k2').value;
+ if(!crypto.subtle){$('kMsg').textContent='Trình duyệt này không hỗ trợ mã hoá.';return}
+ if(p1.length<6){$('kMsg').textContent='Mật khẩu tối thiểu 6 ký tự.';return}
+ if(!$('k2').hidden&&p1!==p2){$('kMsg').textContent='Hai lần nhập chưa khớp.';return}
+ $('kGo').disabled=true;$('kMsg').textContent='Đang xử lý…';
+ try{
+  if(kMode[0]==='e'){
+   const ek=await deriveKey(p1,SALT_SUA);
+   if(kMode==='eopen'){try{await decS(ek,cfgSua.chk)}catch(x){$('kMsg').textContent='Sai mật khẩu.';$('kGo').disabled=false;return}}
+   else await db.doc('cfg/sua').set({chk:await encS(ek,'wisteria-sua-ok')});
+   EKEY=ek;if($('kR').checked){try{store.set('wst-ekey',b64(await crypto.subtle.exportKey('raw',ek)))}catch(x){}}
+   ovK.classList.remove('on');afterEdit();$('kGo').disabled=false;return;
+  }
+  const key=await deriveKey(p1);
+  if(kMode==='unlock'){
+   try{await decS(key,cfg.chk)}catch(x){$('kMsg').textContent='Sai mật khẩu.';$('kGo').disabled=false;return}
+   KEY=key;await rememberKey(key);ovK.classList.remove('on');await afterUnlock();
+  }else if(kMode==='set'){
+   await db.doc('cfg/khoa').set({chk:await encS(key,'wisteria-ok')});
+   KEY=key;await rememberKey(key);
+   const plain=units.filter(u=>!u.nguonEnc&&u.nguon);let i=0;
+   for(const u of plain){
+    const {id,src,nguon,...d}=u;
+    await db.collection('can').doc(slug(u.ma)+'__'+rid()).set({...d,nguonEnc:await encS(key,nguon)});
+    await db.collection('can').doc(id).delete();
+    $('kMsg').textContent='Đang mã hoá nguồn '+(++i)+'/'+plain.length+'…';
+   }
+   ovK.classList.remove('on');await afterUnlock();
+  }else{
+   const enc=units.filter(u=>u.nguonEnc&&u.src);let i=0;
+   for(const u of enc){await db.collection('can').doc(u.id).update({nguonEnc:await encS(key,u.src)});$('kMsg').textContent='Đang mã hoá lại '+(++i)+'/'+enc.length+'…'}
+   await db.doc('cfg/khoa').set({chk:await encS(key,'wisteria-ok')});
+   KEY=key;srcCache.clear();await rememberKey(key);ovK.classList.remove('on');await afterUnlock();
+  }
+ }catch(x){$('kMsg').textContent=x&&x.code==='invalid_argument'?'Tài khoản này không có quyền đổi dữ liệu.':'Có lỗi: '+(x&&(x.code||x.message)||x)}
+ $('kGo').disabled=false;
+});
+
+// ---- quản lý dữ liệu ----
+const ov=$('ov'),fm=$('fm');
+const tab=t=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('tForm').hidden=t!=='form';$('tPaste').hidden=t!=='paste'};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))ov.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ov.classList.remove('on');ovK.classList.remove('on')}});
+const srcLocked=()=>!!cfg&&!KEY;
+function openForm(u){
+ editId=u?u.id:null;fm.reset();$('fMsg').textContent='';$('bDel').hidden=!u;$('bDel').textContent='Xoá căn';
+ $('dT').textContent=u?'Sửa căn '+u.ma:'Thêm căn';
+ const d=u?{...u,nguon:u.src||''}:{nguon:''};
+ for(const k of ['ma','gia','dt','huong','noithat','thechap','ghichu','nguon','loai','anh'])fm.elements[k].value=d[k]??'';
+ fm.elements.ban.checked=!!d.ban;
+ fm.elements.huong.value=u?huongOf(u):'';
+ fm.elements.nguon.disabled=srcLocked();
+ if(srcLocked()){fm.elements.nguon.value='';fm.elements.nguon.placeholder='Mở khoá nguồn để xem / sửa'}
+ tab('form');ov.classList.add('on');fm.elements.ma.focus();
+}
+// mở quyền sửa xong thì vào khu quản lý; khoá lại thì ẩn hết nút sửa
+let wantForm=false;
+function afterEdit(){adminOn=true;syncEdit();drawList();autoSnap();if(wantForm){wantForm=false;openForm(null)}}
+function syncEdit(){
+ $('bAdmin').textContent=EKEY?'Quản lý dữ liệu':'Quản lý dữ liệu (cần mật khẩu)';
+ $('bLockE').hidden=!EKEY;$('bPwE').hidden=!EKEY;
+}
+$('bAdmin').onclick=()=>{
+ if(EKEY){adminOn=true;drawList();openForm(null);return}
+ if(cfgSua===undefined){$('st').textContent='Đang tải, thử lại sau giây lát.';return}
+ wantForm=true;openK(cfgSua===null?'eset':'eopen');
+};
+$('bLockE').onclick=()=>{EKEY=null;adminOn=false;store.del('wst-ekey');ov.classList.remove('on');syncEdit();drawList()};
+$('bPwE').onclick=()=>{ov.classList.remove('on');openK('echange')};
+// gõ mã căn trong form thì hiện luôn hướng ban công theo trục
+fm.elements.ma.addEventListener('input',()=>{const p=parseMa(fm.elements.ma.value);fm.elements.huong.value=p?huongOf(p):''});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)openForm(units.find(u=>u.id===b.dataset.ed))});
+const errText=e=>e&&e.code==='invalid_argument'?'Không lưu được: tài khoản này không có quyền sửa (cần quyền Editor).':'Không lưu được, thử lại sau. ('+(e&&(e.code||e.message)||e)+')';
+async function srcField(nguon,ex){
+ if(KEY)return nguon?{nguonEnc:await encS(KEY,nguon)}:{};
+ if(cfg)return ex&&ex.nguonEnc?{nguonEnc:ex.nguonEnc}:{};
+ return {nguon};
+}
+$('bSave').onclick=async()=>{
+ const v=Object.fromEntries(['ma','gia','dt','huong','noithat','thechap','ghichu','nguon','loai','anh'].map(k=>[k,fm.elements[k].value.trim()]));
+ const p=parseMa(v.ma);
+ if(!p){$('fMsg').textContent='Mã căn chưa đúng dạng, VD W2-1911, W1-12A07, W3-1203A.';return}
+ const gia=parseFloat(v.gia.replace(',','.'));
+ if(!(gia>0)){$('fMsg').textContent='Nhập giá theo tỷ, VD 7.8';return}
+ if(v.anh&&!okUrl(v.anh)){$('fMsg').textContent='Link ảnh cần bắt đầu bằng https://';return}
+ if(!db){$('fMsg').textContent='Chưa kết nối dữ liệu.';return}
+ const ex=editId&&units.find(u=>u.id===editId);
+ $('bSave').disabled=true;$('fMsg').textContent='Đang lưu…';
+ try{
+  const doc={...p,gia,dt:parseFloat(v.dt)||null,huong:chuanHuong(v.huong),noithat:v.noithat,thechap:v.thechap,ghichu:v.ghichu,loai:v.loai,anh:v.anh,ban:fm.elements.ban.checked,capnhat:today(),...await srcField(v.nguon,ex),...priceHist(ex,gia)};
+  const id=editId||(slug(p.ma)+'__'+rid());
+  await db.collection('can').doc(id).set(doc);snapSoon();$('fMsg').textContent='Đã lưu '+p.ma+'.';editId=id;$('bDel').hidden=false;
+ }catch(e){$('fMsg').textContent=errText(e)}
+ $('bSave').disabled=false;
+};
+$('bDel').onclick=async()=>{
+ if($('bDel').textContent!=='Bấm lần nữa để xoá'){$('bDel').textContent='Bấm lần nữa để xoá';return}
+ try{await db.collection('can').doc(editId).delete();ov.classList.remove('on')}catch(e){$('fMsg').textContent=errText(e)}
+};
+function parsePaste(txt){
+ const out=[];
+ for(const ln of txt.split(/\r?\n/)){
+  if(!ln.trim())continue;
+  const c=ln.split('\t').map(s=>s.trim());
+  const p=parseMa(c[0]);if(!p)continue;
+  let gia=null;
+  for(let i=c.length-1;i>0;i--){const n=c[i].replace(/[^\d]/g,'');if(!n)continue;if(n.length>=7){gia=+n/1e9;break}const f=parseFloat(c[i].replace(/[^\d.,]/g,'').replace(',','.'));if(f>0&&f<100&&i>=4){gia=f;break}}
+  if(!gia)continue;
+  out.push({...p,gia,dt:parseFloat((c[3]||'').replace(',','.'))||null,loai:c[4]||'',noithat:c[5]||'',huong:chuanHuong(c[6]||'')});
+ }
+ return out;
+}
+const findEx=(r,nguon)=>units.find(u=>u.ma===r.ma&&(u.src||'')===nguon);
+$('pTxt').addEventListener('input',()=>{
+ parsed=parsePaste($('pTxt').value);
+ const nguon=$('pNguon').value.trim()||'';
+ $('pPrev').hidden=!parsed.length;
+ $('pPrev').innerHTML='<table><tr><th>Mã</th><th>Giá</th><th>DT</th><th>Mô tả</th><th>Hướng</th><th></th></tr>'+parsed.map(r=>{
+  const ex=findEx(r,nguon);
+  return `<tr><td>${esc(r.ma)}</td><td>${fmtG(r.gia)}</td><td>${esc(r.dt??'')}</td><td>${esc(r.noithat)}</td><td>${esc(r.huong)}</td><td>${ex?(ex.gia===r.gia?'giữ giá':'đổi từ '+fmtG(ex.gia)):'mới'}</td></tr>`}).join('')+'</table>';
+ $('pMsg').textContent=srcLocked()?'Cần mở khoá nguồn trước khi nhập bảng.':(parsed.length?'Đọc được '+parsed.length+' căn.':'Chưa đọc được dòng nào (cột đầu phải là mã căn).');
+ $('bImp').disabled=!parsed.length||srcLocked();$('bImp').textContent='Nhập '+parsed.length+' căn';
+});
+$('bImp').onclick=async()=>{
+ const nguon=$('pNguon').value.trim()||'';
+ $('bImp').disabled=true;let ok=0;
+ for(const r of parsed){
+  const ex=findEx(r,nguon);
+  try{
+   const doc={...r,thechap:ex?ex.thechap||'':'',ghichu:ex?ex.ghichu||'':'',anh:ex?ex.anh||'':'',ban:false,capnhat:today(),...await srcField(nguon,null),...priceHist(ex,r.gia)};
+   if(!doc.noithat&&ex)doc.noithat=ex.noithat||'';
+   await db.collection('can').doc(ex?ex.id:slug(r.ma)+'__'+rid()).set(doc);ok++;$('pMsg').textContent='Đã nhập '+ok+'/'+parsed.length+'…';
+  }catch(e){$('pMsg').textContent=errText(e);break}
+ }
+ if(ok)snapSoon();
+ if(ok===parsed.length)$('pMsg').textContent='Xong, đã nhập '+ok+' căn.';
+ $('bImp').disabled=false;
+};
+
+// ---- giá theo ngày + báo cáo biến động ----
+const GRP=[['all','Toàn Wisteria','#18202e'],['2pn','2 PN · 72–83 m²','#2a9d9f'],['2pn1','2 PN+1 · ~100 m²','#b8901c'],['3pn','3 PN · 108–139 m²','#d9642f'],['4pn','4 PN · 132 m²','#c94a93'],['dk','Dualkey · 136–142 m²','#7b5cc9']];
+let hist=[],met='m2',rg=new Set(store.get('wst-rg',['all'])),range=store.get('wst-range',0);
+function priceHist(ex,gia){
+ if(!ex)return {};
+ if(ex.gia!==gia)return {giaCu:ex.gia,ngayDoi:today()};
+ return ex.giaCu?{giaCu:ex.giaCu,ngayDoi:ex.ngayDoi||''}:{};
+}
+let snapT=null;
+const snapSoon=()=>{clearTimeout(snapT);snapT=setTimeout(snapDay,2500)};
+async function snapDay(){
+ if(!db)return false;
+ const rows=units.filter(u=>!u.ban).map(u=>({ma:u.ma,t:(AX[u.toa+'-'+u.truc]||{}).t||'',dt:dtOf(u)||null,gia:u.gia}));
+ try{await db.doc('ngay/'+today()).set({ngay:today(),rows});return true}catch(e){return false}
+}
+// người có quyền sửa mở app ngày mới mà chưa có mốc giá hôm nay -> tự chốt, để biểu đồ không bị thưa
+let unitsOk=false,histOk=false,autoDone=false;
+function autoSnap(){
+ if(autoDone||!EKEY||canEdit===false||!unitsOk||!histOk||!units.some(u=>!u.ban))return;
+ autoDone=true;
+ if(!hist.some(d=>d.ngay===today()))snapDay();
+}
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const val=(day,g)=>{if(!day)return null;const r=day.rows.filter(x=>(g==='all'||x.t===g)&&x.gia>0&&(met==='tot'||x.dt>0));if(!r.length)return null;return {v:met==='m2'?avg(r.map(x=>x.gia*1000/x.dt)):avg(r.map(x=>x.gia)),n:r.length}};
+const fmtV=v=>met==='m2'?v.toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr/m²':v.toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ';
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
+function days(){if(!range)return hist;const cut=new Date();cut.setHours(0,0,0,0);cut.setDate(cut.getDate()-range);return hist.filter(d=>pd(d.ngay)>=cut)}
+function drawChart(D,G2){
+ const svg=$('chart'),W=svg.clientWidth||700,H=300,P={l:58,r:16,t:22,b:28};
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const S=G2.map(g=>({g,pts:D.map(d=>({d:d.ngay,o:val(d,g[0])})).filter(p=>p.o)}));
+ const all=S.flatMap(s=>s.pts.map(p=>p.o.v));
+ if(!all.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" style="fill:var(--mut)">Chưa có dữ liệu giá theo ngày</text>`;return}
+ let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.15||hi*.05;lo-=pad;hi+=pad;
+ const t0=pd(D[0].ngay).getTime(),t1=pd(D[D.length-1].ngay).getTime();
+ const X=s=>t1===t0?(P.l+W-P.r)/2:P.l+(pd(s).getTime()-t0)/(t1-t0)*(W-P.l-P.r);
+ const Y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+ let o=`<text x="${P.l-6}" y="12" text-anchor="end" font-size="12" style="fill:var(--mut)">${met==='m2'?'tr/m²':'tỷ'}</text>`;
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);o+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${P.l-6}" y="${y+4}" text-anchor="end" font-size="12" style="fill:var(--mut)">${v.toLocaleString('vi-VN',{maximumFractionDigits:met==='m2'?0:1})}</text>`}
+ const tk=D.length<=6?D.map(d=>d.ngay):[D[0].ngay,D[Math.floor(D.length/2)].ngay,D[D.length-1].ngay];
+ tk.forEach(s=>o+=`<text x="${X(s)}" y="${H-8}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${dm(s)}</text>`);
+ for(const s of S){
+  const c=s.g[0]==='all'?'var(--ink)':s.g[2];
+  if(s.pts.length>1)o+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+' '+Y(p.o.v).toFixed(1)).join('')}" style="fill:none;stroke:${c};stroke-width:2.5"/>`;
+  o+=s.pts.map(p=>`<circle cx="${X(p.d)}" cy="${Y(p.o.v)}" r="4.5" style="fill:${c}"><title>${s.g[1]} · ${dm(p.d)}: ${fmtV(p.o.v)} (${p.o.n} căn)</title></circle>`).join('');
+ }
+ svg.innerHTML=o;
+}
+function drawReport(){
+ $('rG').innerHTML=GRP.map(g=>`<button class="chip" data-g="${g[0]}" aria-pressed="${rg.has(g[0])}"><i class="dot" style="background:${g[0]==='all'?'var(--ink)':g[2]}"></i>${g[1]}</button>`).join('');
+ $('rR').innerHTML=[[30,'30 ngày'],[90,'3 tháng'],[365,'1 năm'],[0,'Tất cả']].map(r=>`<button class="chip" data-rng="${r[0]}" aria-pressed="${range===r[0]}">${r[1]}</button>`).join('');
+ document.querySelectorAll('[data-met]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.met===met));
+ const D=days(),G2=GRP.filter(g=>rg.has(g[0]));
+ $('rS').textContent=hist.length?`Giá chào trung bình của các căn đang rao · ${hist.length} ngày dữ liệu (${vnDate(hist[0].ngay)} – ${vnDate(hist[hist.length-1].ngay)})`:'Chưa có dữ liệu giá theo ngày.';
+ $('rK').innerHTML=G2.map(g=>{
+  const L=val(D[D.length-1],g[0]),F=val(D[0],g[0]);
+  if(!L)return `<div class="kp" style="--c:${g[0]==='all'?'var(--ink)':g[2]}"><small>${g[1]}</small><b>–</b><span>chưa có căn</span></div>`;
+  let ch='chưa đủ ngày để so sánh';
+  if(D.length>1&&F){const pc=(L.v-F.v)/F.v*100;ch=Math.abs(pc)<0.05?'đi ngang so với '+dm(D[0].ngay):`<span class="${pc>0?'up':'dn'}">${pc>0?'↑':'↓'} ${Math.abs(pc).toLocaleString('vi-VN',{maximumFractionDigits:1})}%</span> so với ${dm(D[0].ngay)}`}
+  return `<div class="kp" style="--c:${g[0]==='all'?'var(--ink)':g[2]}"><small>${g[1]} · ${L.n} căn</small><b>${fmtV(L.v)}</b><span>${ch}</span></div>`;
+ }).join('');
+ drawChart(D,G2);
+ $('rT').innerHTML=D.length?'<tr><th>Ngày</th>'+G2.map(g=>`<th>${g[1]}</th>`).join('')+'</tr>'+D.slice().reverse().map(d=>'<tr><td>'+vnDate(d.ngay)+'</td>'+G2.map(g=>{const x=val(d,g[0]);return '<td>'+(x?fmtV(x.v)+' <small>('+x.n+')</small>':'–')+'</td>'}).join('')+'</tr>').join(''):'';
+}
+document.querySelector('.rep').addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]'),r=e.target.closest('[data-rng]'),m=e.target.closest('[data-met]');
+ if(g){const k=g.dataset.g;if(rg.has(k)){if(rg.size>1)rg.delete(k)}else rg.add(k);store.set('wst-rg',[...rg])}
+ if(r){range=+r.dataset.rng;store.set('wst-range',range)}
+ if(m)met=m.dataset.met;
+ if(g||r||m)drawReport();
+});
+const ro=new ResizeObserver(()=>drawChart(days(),GRP.filter(g=>rg.has(g[0]))));ro.observe($('chart'));
+
+render();drawReport();
+
+(async()=>{
+ const c=window.claude;
+ if(!c||!c.use){$('st').textContent='Mở trang trên Claude để xem dữ liệu.';return}
+ db=await c.use('db');
+ if(!db){$('st').textContent='Cần đăng nhập để xem dữ liệu căn.';return}
+ const timer=setTimeout(()=>{$('st').textContent='Chưa kết nối được dữ liệu, có thể chưa phải bản mới nhất.'},10000);
+ db.collection('can').onSnapshot(async s=>{
+  units=s.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.toa&&typeof u.gia==='number');
+  if(!s.metadata.fromCache){clearTimeout(timer);unitsOk=true;autoSnap();const last=units.map(u=>u.capnhat||'').sort().pop();$('st').textContent=units.filter(u=>!u.ban).length+' căn đang bán'+(last?' · cập nhật '+vnDate(last):'')}
+  await decryptAll();fillSelects();render();
+ },e=>{clearTimeout(timer);$('st').textContent='Mất kết nối dữ liệu ('+e.code+').'});
+ db.doc('cfg/khoa').onSnapshot(async s=>{
+  if(s.metadata.fromCache&&!s.exists)return;
+  cfg=s.exists?s.data():null;
+  if(cfg&&!KEY){const raw=store.get('wst-key',null);if(raw&&crypto.subtle){try{const k=await crypto.subtle.importKey('raw',ub64(raw),'AES-GCM',true,['encrypt','decrypt']);await decS(k,cfg.chk);KEY=k}catch(e){store.del('wst-key')}}}
+  if(cfg&&KEY){try{await decS(KEY,cfg.chk)}catch(e){KEY=null;store.del('wst-key');srcCache.clear()}}
+  await decryptAll();fillSelects();drawFields();render();
+ },()=>{});
+ db.doc('cfg/sua').onSnapshot(async s=>{
+  if(s.metadata.fromCache&&!s.exists)return;
+  cfgSua=s.exists?s.data():null;
+  if(cfgSua&&!EKEY){const raw=store.get('wst-ekey',null);if(raw&&crypto.subtle){try{const k=await crypto.subtle.importKey('raw',ub64(raw),'AES-GCM',true,['encrypt','decrypt']);await decS(k,cfgSua.chk);EKEY=k;afterEdit()}catch(e){store.del('wst-ekey')}}}
+  if(cfgSua&&EKEY){try{await decS(EKEY,cfgSua.chk)}catch(e){EKEY=null;adminOn=false;store.del('wst-ekey');drawList()}}
+  syncEdit();drawFields();
+ },()=>{});
+ db.collection('ngay').onSnapshot(s=>{
+  hist=s.docs.map(d=>d.data()).filter(d=>d&&/^\d{4}-\d\d-\d\d$/.test(d.ngay||'')&&Array.isArray(d.rows)).sort((a,b)=>a.ngay<b.ngay?-1:1);
+  if(!s.metadata.fromCache){histOk=true;autoSnap()}
+  drawReport();
+ },()=>{});
+ try{const u=await c.use('user');if(u&&u.canEdit)canEdit=await u.canEdit()}catch(e){}
+ if(canEdit!==false){$('bAdmin').hidden=false}
+ syncEdit();
+ drawFields();render();
+})();
+}
+</script>
+</body>
+</html>

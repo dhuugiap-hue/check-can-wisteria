@@ -327,7 +327,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   <li><b>Sao lưu nguồn:</b> sau khi nhập mật khẩu, bấm "Tải bản sao lưu nguồn" để lưu file Excel mã căn – giá – nguồn về máy. Quên mật khẩu thì không mở lại được nguồn, nên anh giữ file này và ghi mật khẩu ở chỗ an toàn.</li>
   <li><b>Bộ lọc đầu trang</b> (toà, loại căn, giá, nội thất, hướng, sổ thế chấp, mã căn) áp cho toàn bộ mặt bằng và danh sách.</li>
   <li><b>Thông tin hiển thị</b> (dưới mặt bằng, áp cho khung xem nhanh và danh sách): tick các trường muốn hiện. Công tắc bật là áp cho tất cả trục; tắt thì bấm một trục rồi tick để chọn riêng cho trục đó. Trục đang chọn riêng có viền đỏ nét đứt.</li>
-  <li><b>Nguồn hàng:</b> chỉ bật được sau khi nhập mật khẩu. Nút "Chép danh sách" để gửi khách không bao giờ kèm nguồn.</li>
+  <li><b>Nguồn hàng:</b> người có mật khẩu sửa điền được nguồn khi thêm / sửa căn hoặc dán bảng; nguồn được khoá ngay khi lưu. Muốn XEM nguồn thì phải nhập mật khẩu nguồn. Nút "Chép danh sách" để gửi khách không bao giờ kèm nguồn.</li>
   <li><b>Sửa dữ liệu:</b> bấm "Quản lý dữ liệu" ở cuối trang và nhập mật khẩu sửa (khác mật khẩu nguồn) mới thêm, sửa, xoá căn hoặc dán bảng giá được. Xong việc bấm "Khoá quyền sửa" nếu dùng máy chung.</li>
   <li><b>Giao diện:</b> Ngang 16:9 hợp máy tính và màn hình ngang; Dọc 9:16 hợp điện thoại. Chọn ở đầu trang.</li>
   <li><b>Biến động giá:</b> mỗi lần sửa giá hoặc dán bảng, app tự lưu bảng giá của ngày đó; ngày nào anh mở app mà chưa có mốc thì app tự chốt giá hôm đó. Biểu đồ so đơn giá hoặc giá trung bình toàn Wisteria và từng loại diện tích.</li>
@@ -464,9 +464,40 @@ async function deriveKey(pw,salt='giaphomes-wisteria-nguon-v1'){
 }
 async function encS(key,s){const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(s)))}
 async function decS(key,t){const [i,c]=String(t).split('.');return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(i)},key,ub64(c)))}
+// khoá công khai: ai có quyền sửa cũng mã hoá được nguồn khi nhập căn; chỉ mật khẩu nguồn mới giải được
+let PRIV=null;
+const EC={name:'ECDH',namedCurve:'P-256'};
+const ecAes=(priv,pub)=>crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function encPub(s){
+ const pub=await crypto.subtle.importKey('raw',ub64(cfg.pub),EC,false,[]);
+ const eph=await crypto.subtle.generateKey(EC,true,['deriveKey']);
+ return 'p1.'+b64(await crypto.subtle.exportKey('raw',eph.publicKey))+'.'+await encS(await ecAes(eph.privateKey,pub),s);
+}
+async function decAny(t){
+ t=String(t);
+ if(!t.startsWith('p1.'))return decS(KEY,t);
+ if(!PRIV)throw new Error('chưa có khoá riêng');
+ const [,e,i,c]=t.split('.');
+ return decS(await ecAes(PRIV,await crypto.subtle.importKey('raw',ub64(e),EC,false,[])),i+'.'+c);
+}
+async function loadPriv(){PRIV=null;if(KEY&&cfg&&cfg.priv){try{PRIV=await crypto.subtle.importKey('pkcs8',ub64(await decS(KEY,cfg.priv)),EC,false,['deriveKey'])}catch(e){}}}
+// lần đầu người có cả mật khẩu nguồn lẫn quyền sửa mở app -> tạo cặp khoá (khoá riêng được khoá bằng mật khẩu nguồn)
+let pubBusy=false;
+async function ensurePub(){
+ if(pubBusy||!KEY||!EKEY||!cfg||cfg.pub||!db||!crypto.subtle)return;
+ pubBusy=true;
+ try{
+  const kp=await crypto.subtle.generateKey(EC,true,['deriveKey']);
+  const pub=b64(await crypto.subtle.exportKey('raw',kp.publicKey));
+  const priv=await encS(KEY,b64(await crypto.subtle.exportKey('pkcs8',kp.privateKey)));
+  await db.doc('cfg/khoa').set({chk:cfg.chk,pub,priv});
+ }catch(e){}
+ pubBusy=false;
+}
 const seeSrc=()=>!!KEY||(cfg===null&&canEdit===true);
 async function decryptAll(){
- if(KEY)for(const u of units)if(u.nguonEnc&&!srcCache.has(u.nguonEnc)){try{srcCache.set(u.nguonEnc,await decS(KEY,u.nguonEnc))}catch(e){srcCache.set(u.nguonEnc,null)}}
+ if(!KEY)PRIV=null;else if(!PRIV)await loadPriv();
+ if(KEY)for(const u of units)if(u.nguonEnc&&(srcCache.get(u.nguonEnc)??null)===null){try{srcCache.set(u.nguonEnc,await decAny(u.nguonEnc))}catch(e){srcCache.set(u.nguonEnc,null)}}
  for(const u of units)u.src=u.nguonEnc?(KEY?srcCache.get(u.nguonEnc)??null:null):(u.nguon||null);
 }
 
@@ -726,7 +757,7 @@ $('fields').addEventListener('click',e=>{
 $('bPw').onclick=()=>{ov.classList.remove('on');openK('change')};
 ovK.addEventListener('click',e=>{if(e.target===ovK||e.target.closest('[data-kclose]'))ovK.classList.remove('on')});
 async function rememberKey(k){if($('kR').checked){try{store.set('wst-key',b64(await crypto.subtle.exportKey('raw',k)))}catch(e){}}}
-async function afterUnlock(){shown.add('nguon');store.set('wst-fields3',[...shown]);await decryptAll();fillSelects();drawFields();render()}
+async function afterUnlock(){shown.add('nguon');store.set('wst-fields3',[...shown]);PRIV=null;await decryptAll();fillSelects();drawFields();render();ensurePub()}
 $('kf').addEventListener('submit',async e=>{
  e.preventDefault();
  const p1=$('k1').value,p2=$('k2').value;
@@ -774,6 +805,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.t
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))ov.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ov.classList.remove('on');ovK.classList.remove('on')}});
 const srcLocked=()=>!!cfg&&!KEY;
+const pubOk=()=>!!(cfg&&cfg.pub&&crypto.subtle);
 function openForm(u){
  editId=u?u.id:null;fm.reset();$('fMsg').textContent='';$('bDel').hidden=!u;$('bDel').textContent='Xoá căn';
  $('dT').textContent=u?'Sửa căn '+u.ma:'Thêm căn';
@@ -781,13 +813,13 @@ function openForm(u){
  for(const k of ['ma','gia','dt','huong','noithat','thechap','ghichu','nguon','loai','anh'])fm.elements[k].value=d[k]??'';
  fm.elements.ban.checked=!!d.ban;window.__drawAnh&&window.__drawAnh();
  fm.elements.huong.value=u?huongOf(u):'';
- fm.elements.nguon.disabled=srcLocked();
- if(srcLocked()){fm.elements.nguon.value='';fm.elements.nguon.placeholder='Mở khoá nguồn để xem / sửa'}
+ fm.elements.nguon.disabled=srcLocked()&&!pubOk();
+ if(srcLocked()){fm.elements.nguon.value='';fm.elements.nguon.placeholder=!pubOk()?'Mở khoá nguồn để xem / sửa':(u&&u.nguonEnc?'Đã có nguồn (ẩn) · để trống là giữ nguyên':'Tên nguồn (sẽ được khoá lại)')}
  tab('form');ov.classList.add('on');fm.elements.ma.focus();
 }
 // mở quyền sửa xong thì vào khu quản lý; khoá lại thì ẩn hết nút sửa
 let wantForm=false;
-function afterEdit(){adminOn=true;syncEdit();drawList();autoSnap();if(wantForm){wantForm=false;openForm(null)}}
+function afterEdit(){adminOn=true;syncEdit();drawList();autoSnap();ensurePub();if(wantForm){wantForm=false;openForm(null)}}
 function syncEdit(){
  $('bAdmin').textContent=EKEY?'Quản lý dữ liệu':'Quản lý dữ liệu (cần mật khẩu)';
  $('bLockE').hidden=!EKEY;$('bPwE').hidden=!EKEY;
@@ -805,7 +837,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(
 const errText=e=>e&&e.code==='invalid_argument'?'Không lưu được: tài khoản này không có quyền sửa (cần quyền Editor).':'Không lưu được, thử lại sau. ('+(e&&(e.code||e.message)||e)+')';
 async function srcField(nguon,ex){
  if(KEY)return nguon?{nguonEnc:await encS(KEY,nguon)}:{};
- if(cfg)return ex&&ex.nguonEnc?{nguonEnc:ex.nguonEnc}:{};
+ if(cfg){if(nguon&&pubOk())return {nguonEnc:await encPub(nguon)};return ex&&ex.nguonEnc?{nguonEnc:ex.nguonEnc}:{}}
  return {nguon};
 }
 $('bSave').onclick=async()=>{
@@ -842,7 +874,9 @@ function parsePaste(txt){
  }
  return out;
 }
-const findEx=(r,nguon)=>units.find(u=>u.ma===r.ma&&(u.src||'')===nguon);
+// chưa mở khoá nguồn thì không biết nguồn của căn cũ -> khớp theo mã căn
+const findEx=(r,nguon)=>units.find(u=>u.ma===r.ma&&(srcLocked()?!u.ban:(u.src||'')===nguon));
+const pasteLocked=()=>srcLocked()&&!pubOk();
 $('pTxt').addEventListener('input',()=>{
  parsed=parsePaste($('pTxt').value);
  const nguon=$('pNguon').value.trim();
@@ -850,8 +884,8 @@ $('pTxt').addEventListener('input',()=>{
  $('pPrev').innerHTML='<table><tr><th>Mã</th><th>Giá</th><th>DT</th><th>Mô tả</th><th>Hướng</th><th></th></tr>'+parsed.map(r=>{
   const ex=findEx(r,nguon);
   return `<tr><td>${esc(r.ma)}</td><td>${fmtG(r.gia)}</td><td>${esc(r.dt??'')}</td><td>${esc(r.noithat)}</td><td>${esc(r.huong)}</td><td>${ex?(ex.gia===r.gia?'giữ giá':'đổi từ '+fmtG(ex.gia)):'mới'}</td></tr>`}).join('')+'</table>';
- $('pMsg').textContent=srcLocked()?'Cần mở khoá nguồn trước khi nhập bảng.':(parsed.length?'Đọc được '+parsed.length+' căn.':'Chưa đọc được dòng nào (cột đầu phải là mã căn).');
- $('bImp').disabled=!parsed.length||srcLocked();$('bImp').textContent='Nhập '+parsed.length+' căn';
+ $('pMsg').textContent=pasteLocked()?'Cần mở khoá nguồn trước khi nhập bảng.':(parsed.length?'Đọc được '+parsed.length+' căn.':'Chưa đọc được dòng nào (cột đầu phải là mã căn).');
+ $('bImp').disabled=!parsed.length||pasteLocked();$('bImp').textContent='Nhập '+parsed.length+' căn';
 });
 $('bImp').onclick=async()=>{
  const nguon=$('pNguon').value.trim();
@@ -962,7 +996,7 @@ render();drawReport();
   cfg=s.exists?s.data():null;
   if(cfg&&!KEY){const raw=store.get('wst-key',null);if(raw&&crypto.subtle){try{const k=await crypto.subtle.importKey('raw',ub64(raw),'AES-GCM',true,['encrypt','decrypt']);await decS(k,cfg.chk);KEY=k}catch(e){store.del('wst-key')}}}
   if(cfg&&KEY){try{await decS(KEY,cfg.chk)}catch(e){KEY=null;store.del('wst-key');srcCache.clear()}}
-  await decryptAll();fillSelects();drawFields();render();
+  PRIV=null;await decryptAll();fillSelects();drawFields();render();ensurePub();
  },()=>{});
  db.doc('cfg/sua').onSnapshot(async s=>{
   if(s.metadata.fromCache&&!s.exists)return;

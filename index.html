@@ -175,19 +175,68 @@ body.ngang .filters>.grp>label:first-child{min-width:84px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>
-/* Bản GitHub chỉ để xem: dữ liệu gắn sẵn, không sửa được, không có nguồn */
+/* Bản GitHub: thay kho dữ liệu claude.ai bằng Google Sheet (Apps Script) của anh Giáp */
 (function(){
-const DATA={"can": [{"ma": "W1-0610", "toa": "W1", "tang": "06", "truc": "10", "gia": 7.3, "dt": 108.7, "loai": "3 ngủ 3 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c00"}, {"ma": "W1-0805", "toa": "W1", "tang": "08", "truc": "05", "gia": 7.6, "dt": 108.7, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c01"}, {"ma": "W1-0910", "toa": "W1", "tang": "09", "truc": "10", "gia": 7, "dt": 108.7, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c02"}, {"ma": "W1-1101", "toa": "W1", "tang": "11", "truc": "01", "gia": 4.8, "dt": 83.3, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản, đang cho thuê", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c03"}, {"ma": "W1-1106", "toa": "W1", "tang": "11", "truc": "06", "gia": 5.3, "dt": 82.9, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Full đồ liền tường, không có đồ điện tử", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c04"}, {"ma": "W1-12A07", "toa": "W1", "tang": "12A", "truc": "07", "gia": 5, "dt": 82.8, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c05"}, {"ma": "W1-1407", "toa": "W1", "tang": "14", "truc": "07", "gia": 4.9, "dt": 82.8, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c06"}, {"ma": "W1-1607", "toa": "W1", "tang": "16", "truc": "07", "gia": 5.5, "dt": 82.8, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Full nội thất đồ đẹp tinh tươm", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c07"}, {"ma": "W1-1808", "toa": "W1", "tang": "18", "truc": "08", "gia": 5.3, "dt": 82.9, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c08"}, {"ma": "W1-2112B", "toa": "W1", "tang": "21", "truc": "12B", "gia": 7.2, "dt": 110, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c09"}, {"ma": "W1-2212B", "toa": "W1", "tang": "22", "truc": "12B", "gia": 6.7, "dt": 110, "loai": "3 ngủ 3 vệ sinh", "noithat": "Có nội thất", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c10"}, {"ma": "W1-812A", "toa": "W1", "tang": "8", "truc": "12A", "gia": 5.6, "dt": 82.5, "loai": "2 ngủ 2 vệ sinh + 1", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c11"}, {"ma": "W2-1001", "toa": "W2", "tang": "10", "truc": "01", "gia": 8.65, "dt": 136.1, "loai": "dual key", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c12"}, {"ma": "W2-1103A", "toa": "W2", "tang": "11", "truc": "03A", "gia": 6.7, "dt": 114.2, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c13"}, {"ma": "W2-1205", "toa": "W2", "tang": "12", "truc": "05", "gia": 8.5, "dt": 142.2, "loai": "dual key", "noithat": "Full nội thất đẹp", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c14"}, {"ma": "W2-1411", "toa": "W2", "tang": "14", "truc": "11", "gia": 8.3, "dt": 142.2, "loai": "dual key", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c15"}, {"ma": "W2-1510", "toa": "W2", "tang": "15", "truc": "10", "gia": 5.1, "dt": 73.1, "loai": "2 ngủ 2 vệ sinh", "noithat": "Full đồ", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c16"}, {"ma": "W2-1512A", "toa": "W2", "tang": "15", "truc": "12A", "gia": 5.9, "dt": 72.8, "loai": "2 ngủ 2 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c17"}, {"ma": "W2-1812B", "toa": "W2", "tang": "18", "truc": "12B", "gia": 5.6, "dt": 100.1, "loai": "3 ngủ 2 vệ sinh", "noithat": "Full nội thất", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c18"}, {"ma": "W2-1911", "toa": "W2", "tang": "19", "truc": "11", "gia": 7.8, "dt": 142.2, "loai": "dual key", "noithat": "Có khách là deal đk, full đồ", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c19"}, {"ma": "W2-1912B", "toa": "W2", "tang": "19", "truc": "12B", "gia": 6.6, "dt": 100.1, "loai": "3 ngủ 2 vệ sinh", "noithat": "Đủ đồ, chủ đang cho thuê", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c20"}, {"ma": "W2-2111", "toa": "W2", "tang": "21", "truc": "11", "gia": 8.5, "dt": 142.2, "loai": "dual key", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c21"}, {"ma": "W2-701", "toa": "W2", "tang": "7", "truc": "01", "gia": 8.3, "dt": 136.1, "loai": "dual key", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c22"}, {"ma": "W2-702", "toa": "W2", "tang": "7", "truc": "02", "gia": 7.2, "dt": 138.1, "loai": "3 ngủ 3 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c23"}, {"ma": "W2-703", "toa": "W2", "tang": "7", "truc": "03", "gia": 6.1, "dt": 99.5, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c24"}, {"ma": "W3-1203A", "toa": "W3", "tang": "12", "truc": "03A", "gia": 7.3, "giaCu": 8.3, "ngayDoi": "2026-12-16", "dt": 142.2, "loai": "dual key", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c25"}, {"ma": "W3-1207", "toa": "W3", "tang": "12", "truc": "07", "gia": 7.6, "dt": 138.6, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c26"}, {"ma": "W3-1403", "toa": "W3", "tang": "14", "truc": "03", "gia": 6.5, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c27"}, {"ma": "W3-1603", "toa": "W3", "tang": "16", "truc": "03", "gia": 6.3, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản CĐT", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c28"}, {"ma": "W3-1607", "toa": "W3", "tang": "16", "truc": "07", "gia": 7.6, "dt": 138.6, "loai": "3 ngủ 3 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c29"}, {"ma": "W3-1702", "toa": "W3", "tang": "17", "truc": "02", "gia": 7.3, "dt": 138.1, "loai": "3 ngủ 3 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c30"}, {"ma": "W3-1810", "toa": "W3", "tang": "18", "truc": "10", "gia": 5.4, "dt": 72.8, "loai": "2 ngủ 2 vệ sinh", "noithat": "Full đồ, đang cho thuê", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c31"}, {"ma": "W3-2003", "toa": "W3", "tang": "20", "truc": "03", "gia": 6.4, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c32"}, {"ma": "W3-706", "toa": "W3", "tang": "7", "truc": "06", "gia": 5.9, "dt": 99.5, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nguyên bản", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c33"}, {"ma": "W3-809", "toa": "W3", "tang": "8", "truc": "09", "gia": 5.95, "dt": 99.6, "loai": "3 ngủ 2 vệ sinh", "noithat": "Nội thất cơ bản, điều hoà, vs rèm", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c34"}, {"ma": "W3-912", "toa": "W3", "tang": "9", "truc": "12", "gia": 8.3, "dt": 142.2, "loai": "dual key", "noithat": "Full nội thất đẹp", "thechap": "", "anh": "", "capnhat": "2026-12-16", "id": "c35"}], "ngay": [{"ngay": "2026-12-16", "rows": [{"dt": 142.2, "gia": 7.8, "ma": "W2-1911", "t": "dk"}, {"dt": 136.1, "gia": 8.3, "ma": "W2-701", "t": "dk"}, {"dt": 142.2, "gia": 7.3, "ma": "W3-1203A", "t": "dk"}, {"dt": 142.2, "gia": 8.3, "ma": "W3-912", "t": "dk"}, {"dt": 142.2, "gia": 8.3, "ma": "W2-1411", "t": "dk"}, {"dt": 142.2, "gia": 8.5, "ma": "W2-1205", "t": "dk"}, {"dt": 142.2, "gia": 8.5, "ma": "W2-2111", "t": "dk"}, {"dt": 136.1, "gia": 8.65, "ma": "W2-1001", "t": "dk"}, {"dt": 110, "gia": 6.7, "ma": "W1-2212B", "t": "3pn"}, {"dt": 108.7, "gia": 7, "ma": "W1-0910", "t": "3pn"}, {"dt": 138.1, "gia": 7.2, "ma": "W2-702", "t": "3pn"}, {"dt": 110, "gia": 7.2, "ma": "W1-2112B", "t": "3pn"}, {"dt": 108.7, "gia": 7.3, "ma": "W1-0610", "t": "3pn"}, {"dt": 138.1, "gia": 7.3, "ma": "W3-1702", "t": "3pn"}, {"dt": 108.7, "gia": 7.6, "ma": "W1-0805", "t": "3pn"}, {"dt": 138.6, "gia": 7.6, "ma": "W3-1207", "t": "3pn"}, {"dt": 138.6, "gia": 7.6, "ma": "W3-1607", "t": "3pn"}, {"dt": 83.3, "gia": 4.8, "ma": "W1-1101", "t": "2pn"}, {"dt": 82.8, "gia": 4.9, "ma": "W1-1407", "t": "2pn"}, {"dt": 82.8, "gia": 5, "ma": "W1-12A07", "t": "2pn"}, {"dt": 73.1, "gia": 5.1, "ma": "W2-1510", "t": "2pn"}, {"dt": 82.9, "gia": 5.3, "ma": "W1-1808", "t": "2pn"}, {"dt": 82.9, "gia": 5.3, "ma": "W1-1106", "t": "2pn"}, {"dt": 72.8, "gia": 5.4, "ma": "W3-1810", "t": "2pn"}, {"dt": 82.8, "gia": 5.5, "ma": "W1-1607", "t": "2pn"}, {"dt": 82.5, "gia": 5.6, "ma": "W1-812A", "t": "2pn"}, {"dt": 72.8, "gia": 5.9, "ma": "W2-1512A", "t": "2pn"}, {"dt": 100.1, "gia": 5.6, "ma": "W2-1812B", "t": "2pn1"}, {"dt": 99.5, "gia": 5.9, "ma": "W3-706", "t": "2pn1"}, {"dt": 99.6, "gia": 5.95, "ma": "W3-809", "t": "2pn1"}, {"dt": 99.5, "gia": 6.1, "ma": "W2-703", "t": "2pn1"}, {"dt": 99.6, "gia": 6.3, "ma": "W3-1603", "t": "2pn1"}, {"dt": 99.6, "gia": 6.4, "ma": "W3-2003", "t": "2pn1"}, {"dt": 99.6, "gia": 6.5, "ma": "W3-1403", "t": "2pn1"}, {"dt": 100.1, "gia": 6.6, "ma": "W2-1912B", "t": "2pn1"}, {"dt": 114.2, "gia": 6.7, "ma": "W2-1103A", "t": "3pn"}]}]};
-const snap=docs=>({docs,metadata:{fromCache:false}});
-const col=n=>({onSnapshot(cb){setTimeout(()=>cb(snap(n==='can'?DATA.can.map(u=>({id:u.id,data:()=>u})):n==='ngay'?DATA.ngay.map(d=>({id:d.ngay,data:()=>d})):[])),0);return()=>{}},doc:()=>({})});
-const db={collection:col,doc:()=>({onSnapshot(cb){setTimeout(()=>cb({exists:false,metadata:{fromCache:false},data:()=>undefined}),0);return()=>{}}})};
-window.claude={use:async n=>n==='db'?db:n==='user'?{canEdit:async()=>false}:null};
+const API='https://script.google.com/macros/s/AKfycbyiZx4du6N2vyXGKbLy2chv4rTiu_Gbla3AVt_-4qKBQpWgsSBmYHUm-j27hiFKeNBQ/exec';
+const subs={can:[],ngay:[],khoa:[],sua:[]},errs={can:[],ngay:[],khoa:[],sua:[]};
+let cache=null,loading=null,reT=null;
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function tokOf(k){if(!k||!crypto.subtle)return '';try{return hex(await crypto.subtle.digest('SHA-256',await crypto.subtle.exportKey('raw',k)))}catch(e){return ''}}
+const curKey=()=>{try{return EKEY}catch(e){return null}};
+const vnd=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+function band(){
+ const el=document.getElementById('ghNgay');if(!el||!cache)return;
+ const d=[...cache.ngay.map(x=>x.ngay),...cache.can.map(u=>u.capnhat||'')].filter(Boolean).sort().pop();
+ el.textContent=d?vnd(d):'…';
+}
+function emit(){
+ if(!cache)return;const m={fromCache:false};
+ const can={docs:cache.can.map(u=>({id:u.id,data:()=>{const {id,...d}=u;return d}})),metadata:m};
+ const ngay={docs:cache.ngay.map(d=>({id:d.ngay,data:()=>d})),metadata:m};
+ const one=k=>({exists:!!cache.cfg[k],data:()=>cache.cfg[k],metadata:m});
+ subs.can.forEach(f=>f(can));subs.ngay.forEach(f=>f(ngay));
+ subs.khoa.forEach(f=>f(one('khoa')));subs.sua.forEach(f=>f(one('sua')));band();
+}
+function load(){
+ if(loading)return loading;
+ loading=fetch(API+'?t='+Date.now()).then(r=>r.json()).then(j=>{cache=j;emit()})
+  .catch(e=>{Object.values(errs).flat().forEach(f=>{try{f({code:'mat-ket-noi'})}catch(x){}})})
+  .finally(()=>{loading=null});
+ return loading;
+}
+const reload=()=>{clearTimeout(reT);reT=setTimeout(load,1200)};
+async function call(o){
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...o,tok:await tokOf(curKey())})});
+ const j=await r.json();
+ if(!j.ok){const e=new Error(j.err||'loi');e.code=j.code==='permission_denied'?'invalid_argument':(j.err||'loi');throw e}
+ reload();return j;
+}
+const keyOf=(c,id)=>c==='cfg'?id:c;
+function ref(col,id){
+ return {
+  set:async d=>{const o={op:'set',col,id,data:d};if(col==='cfg'&&id==='sua')o.newTok=await tokOf(window.__nek);return call(o)},
+  update:d=>call({op:'update',col,id,data:d}),
+  delete:()=>call({op:'del',col,id}),
+  onSnapshot(cb,er){const k=keyOf(col,id);subs[k].push(cb);if(er)errs[k].push(er);if(cache)setTimeout(()=>cb({exists:!!cache.cfg[k],data:()=>cache.cfg[k],metadata:{fromCache:false}}),0);else load();return()=>{}}
+ };
+}
+const db={
+ collection:n=>({doc:id=>ref(n,id),onSnapshot(cb,er){subs[n].push(cb);if(er)errs[n].push(er);if(cache)setTimeout(emit,0);else load();return()=>{}}}),
+ doc:p=>{const [c,id]=p.split('/');return ref(c,id)}
+};
+// lần đầu mở quyền sửa trên bản này: ghi nhận khoá với máy chủ
+window.__claim=async k=>{try{await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'claim',tok:await tokOf(k)})})}catch(e){}};
+const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};
+window.claude={use:async n=>n==='db'?db:n==='user'?{canEdit:async()=>true}:n==='downloads'?dl:null};
+// tự làm mới: mỗi 2 phút và khi quay lại trang
+setInterval(()=>{if(!document.hidden)load()},120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
 </script>
-<style>#bAdmin{display:none!important}.ghbar{background:#c49a4a;color:#18202e;text-align:center;font-size:13px;font-weight:700;padding:5px 10px}</style>
+<style>.ghbar{background:#c49a4a;color:#18202e;text-align:center;font-size:13px;font-weight:700;padding:5px 10px}</style>
 </head>
 <body>
-<div class="ghbar">Bảng giá cập nhật ngày 16/12/2026 · Liên hệ Em Giáp 086.907.4386</div>
+<div class="ghbar">Bảng giá cập nhật ngày <span id="ghNgay">…</span> · Liên hệ Em Giáp 086.907.4386</div>
 <header><div class="hd">
 <img src="logo.svg" alt="GiápHomes">
 <h1>Check căn chuyển nhượng The Wisteria</h1>
@@ -247,11 +296,14 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{canEdit:async()=>false}:null
   <li><b>Số ở góc ô:</b> ô vàng ở góc mỗi trục là số căn đang rao khớp bộ lọc; dòng chữ nâu dưới diện tích là giá thấp nhất của trục. Trục có viền vàng đậm là trục có căn rẻ nhất đang khớp lọc.</li>
   <li><b>So giá nhiều trục:</b> bấm "Xem N căn khớp lọc" dưới bộ lọc để mở danh sách căn khớp lọc ở mọi trục, giá thấp → cao; "Chép danh sách" khi đó chép tất cả để gửi khách. Bấm lại để đóng.</li>
   <li><b>Tìm mã căn:</b> các trục có căn khớp sẽ nhấp nháy viền vàng; khi chỉ còn một căn khớp, app tự mở trục đó và tô vàng căn đó.</li>
+  <li><b>Sao lưu nguồn:</b> sau khi nhập mật khẩu, bấm "Tải bản sao lưu nguồn" để lưu file Excel mã căn – giá – nguồn về máy. Quên mật khẩu thì không mở lại được nguồn, nên anh giữ file này và ghi mật khẩu ở chỗ an toàn.</li>
   <li><b>Bộ lọc đầu trang</b> (toà, loại căn, giá, nội thất, hướng, sổ thế chấp, mã căn) áp cho toàn bộ mặt bằng và danh sách.</li>
   <li><b>Thông tin hiển thị</b> (dưới mặt bằng, áp cho khung xem nhanh và danh sách): tick các trường muốn hiện. Công tắc bật là áp cho tất cả trục; tắt thì bấm một trục rồi tick để chọn riêng cho trục đó. Trục đang chọn riêng có viền đỏ nét đứt.</li>
+  <li><b>Nguồn hàng:</b> chỉ bật được sau khi nhập mật khẩu. Nút "Chép danh sách" để gửi khách không bao giờ kèm nguồn.</li>
+  <li><b>Sửa dữ liệu:</b> bấm "Quản lý dữ liệu" ở cuối trang và nhập mật khẩu sửa (khác mật khẩu nguồn) mới thêm, sửa, xoá căn hoặc dán bảng giá được. Xong việc bấm "Khoá quyền sửa" nếu dùng máy chung.</li>
   <li><b>Giao diện:</b> Ngang 16:9 hợp máy tính và màn hình ngang; Dọc 9:16 hợp điện thoại. Chọn ở đầu trang.</li>
   <li><b>Biến động giá:</b> mỗi lần sửa giá hoặc dán bảng, app tự lưu bảng giá của ngày đó; ngày nào anh mở app mà chưa có mốc thì app tự chốt giá hôm đó. Biểu đồ so đơn giá hoặc giá trung bình toàn Wisteria và từng loại diện tích.</li>
-  <li><b>Số liệu:</b> diện tích theo mặt bằng tầng 7–22 của chủ đầu tư; giá chào đã gồm hoa hồng và thuế phí sang tên. Bảng giá cập nhật ngày 16/12/2026.</li>
+  <li><b>Số liệu:</b> diện tích theo mặt bằng tầng 7–22 của chủ đầu tư; giá chào đã gồm hoa hồng và thuế phí sang tên. Dữ liệu cập nhật trực tiếp, mở lại trang là thấy giá mới.</li>
  </ul>
 </section>
 </main>
@@ -275,7 +327,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{canEdit:async()=>false}:null
    <label class="w">Nội thất / mô tả<input type="text" name="noithat" placeholder="Full đồ, nguyên bản CĐT…"></label>
    <label class="w">Sổ thế chấp (để trống nếu không)<input type="text" name="thechap" placeholder="VD: đang thế chấp VCB 2 tỷ"></label>
    <label class="w">Ghi chú<textarea name="ghichu" rows="2" placeholder="VD: chủ cần bán gấp, xem nhà sau 18h"></textarea></label>
-   <label>Nguồn (mã hoá)<input type="text" name="nguon" placeholder=""></label>
+   <label>Nguồn (mã hoá)<input type="text" name="nguon" placeholder="Tên nguồn"></label>
    <label>Loại căn (ghi chú)<input type="text" name="loai" placeholder="dual key"></label>
    <label class="w">Link ảnh chỉ căn / ảnh căn hộ<input type="url" name="anh" placeholder="https://…"></label>
    <label class="w" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="ban" style="width:18px;height:18px"> Đã bán / tạm ẩn</label>
@@ -287,7 +339,7 @@ window.claude={use:async n=>n==='db'?db:n==='user'?{canEdit:async()=>false}:null
   <h2>Dán bảng từ Excel</h2>
   <p>Bôi đen các dòng trong file (cột CĂN · TẦNG · TOÀ · DT · LOẠI · MÔ TẢ · HƯỚNG · GIÁ), Ctrl+C rồi dán vào đây. Căn đã có cùng mã + nguồn sẽ được cập nhật giá, giữ nguyên link ảnh và ghi chú thế chấp.</p>
   <label class="lb" for="pNguon">Nguồn của bảng này</label>
-  <input type="text" id="pNguon" value="" style="width:100%;margin-bottom:8px">
+  <input type="text" id="pNguon" value="" placeholder="Tên nguồn của bảng này" style="width:100%;margin-bottom:8px">
   <textarea id="pTxt" rows="7" style="width:100%" placeholder="Dán ở đây"></textarea>
   <div class="prev" id="pPrev" hidden></div>
   <div class="msg" id="pMsg"></div>
@@ -331,7 +383,7 @@ lay('W3',592,568,66,0.66,false,[['08','dk',136.1],['09','2pn1',99.6],['10','2pn'
 lay('W3',340,644,66,0.66,false,[['05','3pn',114.2],['|',18,'TB'],['06','2pn1',99.5],['07','3pn',138.6],['|',88,'TM'],['12B','2pn1',100.1],['12A','2pn',73.1],['12','dk',142.2]]);
 lay('W3',340,720,66,0.66,false,[['03A','dk',142.2],['03','2pn1',99.6],['02','3pn',138.1],['01','dk',136.1]]);
 
-const FIELDS=[['gia','Giá'],['dongia','Đơn giá/m²'],['bien','Biến động giá'],['dt','Diện tích'],['tang','Tầng'],['huong','Hướng ban công'],['noithat','Nội thất / mô tả'],['thechap','Sổ thế chấp'],['anh','Link ảnh'],['capnhat','Ngày cập nhật'],['loai','Loại căn'],['nguon','Nguồn']];
+const FIELDS=[['gia','Giá'],['dongia','Đơn giá/m²'],['bien','Biến động giá'],['dt','Diện tích'],['tang','Tầng'],['huong','Hướng ban công'],['noithat','Nội thất / mô tả'],['thechap','Sổ thế chấp'],['anh','Link ảnh'],['capnhat','Ngày cập nhật'],['loai','Loại căn'],['ghichu','Ghi chú'],['nguon','Nguồn']];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let shown=new Set(store.get('wst-fields3',['gia','dongia','bien','dt','huong','noithat','thechap','nguon','anh']));
 if(!store.get('wst-gc')){shown.add('ghichu');store.set('wst-fields3',[...shown]);store.set('wst-gc',1)}
@@ -658,8 +710,8 @@ $('kf').addEventListener('submit',async e=>{
   if(kMode[0]==='e'){
    const ek=await deriveKey(p1,SALT_SUA);
    if(kMode==='eopen'){try{await decS(ek,cfgSua.chk)}catch(x){$('kMsg').textContent='Sai mật khẩu.';$('kGo').disabled=false;return}}
-   else await db.doc('cfg/sua').set({chk:await encS(ek,'wisteria-sua-ok')});
-   EKEY=ek;if($('kR').checked){try{store.set('wst-ekey',b64(await crypto.subtle.exportKey('raw',ek)))}catch(x){}}
+   else{window.__nek=ek;await db.doc('cfg/sua').set({chk:await encS(ek,'wisteria-sua-ok')})}
+   EKEY=ek;window.__claim&&window.__claim(ek);if($('kR').checked){try{store.set('wst-ekey',b64(await crypto.subtle.exportKey('raw',ek)))}catch(x){}}
    ovK.classList.remove('on');afterEdit();$('kGo').disabled=false;return;
   }
   const key=await deriveKey(p1);
@@ -765,7 +817,7 @@ function parsePaste(txt){
 const findEx=(r,nguon)=>units.find(u=>u.ma===r.ma&&(u.src||'')===nguon);
 $('pTxt').addEventListener('input',()=>{
  parsed=parsePaste($('pTxt').value);
- const nguon=$('pNguon').value.trim()||'';
+ const nguon=$('pNguon').value.trim();
  $('pPrev').hidden=!parsed.length;
  $('pPrev').innerHTML='<table><tr><th>Mã</th><th>Giá</th><th>DT</th><th>Mô tả</th><th>Hướng</th><th></th></tr>'+parsed.map(r=>{
   const ex=findEx(r,nguon);
@@ -774,7 +826,8 @@ $('pTxt').addEventListener('input',()=>{
  $('bImp').disabled=!parsed.length||srcLocked();$('bImp').textContent='Nhập '+parsed.length+' căn';
 });
 $('bImp').onclick=async()=>{
- const nguon=$('pNguon').value.trim()||'';
+ const nguon=$('pNguon').value.trim();
+ if(!nguon){$('pMsg').textContent='Nhập tên nguồn của bảng trước khi nhập.';return}
  $('bImp').disabled=true;let ok=0;
  for(const r of parsed){
   const ex=findEx(r,nguon);
@@ -867,7 +920,7 @@ render();drawReport();
 
 (async()=>{
  const c=window.claude;
- if(!c||!c.use){$('st').textContent='Mở trang trên Claude để xem dữ liệu.';return}
+ if(!c||!c.use){$('st').textContent='Không tải được dữ liệu.';return}
  db=await c.use('db');
  if(!db){$('st').textContent='Cần đăng nhập để xem dữ liệu căn.';return}
  const timer=setTimeout(()=>{$('st').textContent='Chưa kết nối được dữ liệu, có thể chưa phải bản mới nhất.'},10000);
